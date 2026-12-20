@@ -1,5 +1,16 @@
 /* Fill the opening viewport; allow taller content to grow without clipping controls. */
-.hero { display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; align-content: center; min-height: calc(100vh - var(--site-header-height)); min-height: calc(100dvh - var(--site-header-height)); gap: 20px 24px; padding-block: clamp(24px, 2.5vw, 36px); position: relative; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  gap: 20px 24px;
+  position: relative;
+  --hero-height: min(790px, 100svh - var(--site-header-height));
+  --hero-inset: clamp(12px, 10svh - 32px, 56px);
+  min-height: var(--hero-height);
+  padding-block: var(--hero-inset);
+}
 .copy { min-width: 0; position: relative; z-index: 1; padding-bottom: 20px; }
 .greeting { margin: 0 0 20px; color: var(--text-secondary); font-size: 14px; font-weight: 500; line-height: 1.6; }
 .availability { max-width: 44ch; margin: 24px 0 0; color: var(--text-primary); font-size: 15px; font-weight: 600; line-height: 1.65; }
@@ -13,12 +24,16 @@
 .location > span:nth-last-child(2) { padding-inline: 4px; color: var(--border-interactive); }
 .visual { width: 100%; max-width: 560px; min-width: 0; position: relative; justify-self: center; }
 @media (max-width: 1200px) { .hero { gap: 24px 16px; } .intro { max-width: 40ch; } }
-@media (max-width: 1100px) { .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 10px; } .copy { max-width: 680px; padding: 0; } .headline { font-size: clamp(46px, 8.7vw, 72px); font-size: clamp(46px, 9cqi, 72px); } .visual { max-width: 530px; justify-self: center; margin-top: 8px; } .intro { max-width: 52ch; } }
+@media (max-width: 1100px) { .hero { grid-template-columns: 1fr; gap: 10px; } .copy { max-width: 680px; padding: 0; } .headline { font-size: clamp(46px, 8.7vw, 72px); font-size: clamp(46px, 9cqi, 72px); } .visual { max-width: 530px; } .intro { max-width: 52ch; } }
 @media (max-width: 600px) { .hero { padding-top: 22px; } .greeting { font-size: 13px; margin-bottom: 16px; } .availability { font-size: 13px; margin-top: 18px; } .headline { font-size: clamp(40px, 10.6vw, 62px); } .role { font-size: .64em; } .intro { font-size: 13px; margin-top: 7px; } .actions { margin-top: 23px; gap: 9px; } .actions :global(.button) { padding-inline: 16px; font-size: 11px; } .location { font-size: 10px; margin-top: 23px; gap: 7px; } }
 
-/* Compact laptops and landscape tablets: budget for the header and hero controls. */
-@media (min-width: 760px) and (max-height: 800px) {
-  .hero { grid-template-columns: 1.04fr 1fr; gap: 12px 24px; padding-top: 16px; }
+/* Reserve both insets before sizing the illustration. Below the minimum
+   readable size the grid grows in normal document flow. */
+@media (min-width: 850px) {
+  .hero { --robot-room: calc(var(--hero-height) - 2 * var(--hero-inset)); }
+}
+@media (min-width: 850px) and (max-height: 800px) {
+  .hero { gap: 12px 24px; }
   .copy { max-width: none; padding-bottom: 0; }
   .greeting { margin-bottom: 14px; font-size: 13px; }
   .availability { margin-top: 16px; font-size: 13px; }
@@ -28,8 +43,7 @@
   .actions { margin-top: 20px; gap: 9px; }
   .actions :global(.button) { min-height: 44px; padding: 10px 16px; font-size: 11px; }
   .location { margin-top: 14px; font-size: 10px; }
-  .visual { margin-top: 0; max-width: min(100%, clamp(260px, calc((100svh - var(--site-header-height) - 160px) * 48 / 47), 530px)); }
-  }
+}
 @media (max-width: 759px) and (max-height: 700px) {
   .hero { padding-top: 18px; }
   .greeting { margin-bottom: 13px; }
@@ -38,4 +52,41 @@
   .actions { margin-top: 18px; }
   .location { margin-top: 16px; }
   .visual { max-width: 360px; margin-top: 0; }
+}
+
+.hero .intro { font-size: clamp(15px, 1.25vw, 17px); line-height: 1.65; max-width: 43ch; }
+.hero .availability { font-size: 15px; }
+.hero .location { font-size: 12px; }
+.hero .actions { flex-wrap: wrap; }
+.hero .actions :global(.button) { font-size: 13px; min-height: 46px; }
+
+.hero .greeting { display: flex; align-items: center; gap: 14px; font: 600 14px/1.5 ui-monospace, monospace; color: var(--accent); }
+.greeting::before { content: ""; width: 38px; height: 2px; background: currentColor; }
+.hero .role { font-family: Georgia, serif; font-style: italic; font-size: .77em; font-weight: 400; letter-spacing: -.045em; padding-block: .07em; padding-right: .1em; }
+.hero .availability { display: flex; align-items: center; gap: 10px; }
+.availability::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 4px var(--surface-subtle); }
+.hero .location { padding-top: 16px; border-top: 1px solid var(--border); width: fit-content; }
+.hero .actions :global(.button) { border-radius: 12px; }
+.hero .actions :global(.primary) { box-shadow: 0 4px 12px rgb(var(--shadow-rgb) / .08); }
+@media (min-width: 850px) and (max-width: 1100px) {
+  .hero { grid-template-columns: 1.12fr 1fr; }
+  .hero .headline { font-size: clamp(38px, min(5.6vw, 8.7svh), 62px); }
+}
+@media (min-width: 850px) and (max-height: 480px) {
+  .hero .greeting { margin-bottom: 8px; }
+  .hero .availability, .hero .actions { margin-top: 12px; }
+  .hero .location { margin-top: 10px; padding-top: 10px; }
+}
+@media (max-width: 849px) {
+  .hero { grid-template-columns: minmax(0,1fr); gap: 0; padding-block: clamp(18px, 3svh, 32px); }
+  .hero .visual { max-width: min(100%, 370px); }
+  .hero .copy { padding-bottom: 0; }
+  .hero .availability { margin-top: 16px; font-size: 14px; }
+  .hero .actions { margin-top: 18px; }
+  .hero .location { margin-top: 15px; padding-top: 12px; }
+}
+@media (max-width: 480px) {
+  .hero .visual { max-width: 290px; }
+  .hero .actions { display: flex; gap: 8px; }
+  .hero .actions :global(.button) { flex: 1 1 auto; padding-inline: 10px; font-size: 12px; }
 }

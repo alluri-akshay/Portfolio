@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download } from "./icons";
+import { ArrowUpRight, Download, Mail } from "./icons";
 import type { Profile } from "../content/portfolio";
 import { CopyEmail } from "./copy-email";
 import { Reveal } from "./motion";
@@ -13,6 +13,7 @@ export function ContactSection({ profile, standalone = false }: { profile: Profi
       <div className={`shell ${styles.inner}`}>
         <Reveal variant="contact" className={styles.layout}>
           <div className={styles.copy}>
+            <Mail size={32} aria-hidden="true" />
             <Heading id="contact-title" tabIndex={standalone ? -1 : undefined}>Contact</Heading>
             <p className={styles.description}>Reach me by email or LinkedIn.</p>
           </div>

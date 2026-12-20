@@ -49,3 +49,16 @@
 @media (max-width: 1000px) { .header { align-items: start; flex-direction: column; gap: 18px; } .overview { grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr); gap: 18px; } .facts { padding: 20px; } }
 @media (max-width: 800px) { .overview { grid-template-columns: minmax(0, 1fr); } .facts dl { grid-template-columns: 1fr 1fr; gap: 18px; } .facts dl > div:last-child { grid-column: 1 / -1; } .section { grid-template-columns: minmax(0, 1fr); gap: 15px; padding-block: 24px; } .sectionHeading { display: flex; align-items: baseline; gap: 12px; } .sectionHeading > span { margin: 0; } .sections { margin-top: 28px; } .imageFrame { padding: 10px; border-radius: 12px; } }
 @media (max-width: 480px) { .page { padding-block: 16px 40px; } .header { padding-block: 18px 24px; } .lead { font-size: 13px; } .facts { padding: 18px; border-radius: 12px; } .facts dl { grid-template-columns: minmax(0, 1fr); } .facts dl > div:last-child { grid-column: auto; } .sectionContent { font-size: 13px; } .next { gap: 16px; } .nextProject strong { font-size: 17px; gap: 10px; } }
+
+.page .header { padding: clamp(18px,3vw,40px); border-radius: 22px; background: linear-gradient(120deg,var(--surface-subtle),var(--surface)); margin: 12px 0 24px; border: 1px solid var(--border); flex-wrap: wrap; }
+.page .eyebrow { font: 600 13px/1.5 ui-monospace,monospace; }
+.page .lead, .page .sectionContent, .page .decisions dd { font-size: 15px; }
+.page .figure figcaption { font-size: 12px; }
+.page .primaryAction { background: var(--accent); color: var(--on-accent); }
+.chapters { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 28px; }
+.chapters a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 650; color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.page .sections { margin-top: 20px; }
+.page .sectionHeading h2 { scroll-margin-top: calc(var(--site-header-height) + 48px); }
+.decisions > div { border-inline-start: 3px solid var(--accent); padding: 8px 18px; background: var(--surface-subtle); }
+.page .nextProject { padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+@media (max-width: 450px) { .page .next { align-items: start; flex-direction: column-reverse; gap: 10px; } }

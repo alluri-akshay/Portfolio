@@ -1,15 +1,26 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { m } from "motion/react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { motionTokens } from "../lib/motion-tokens";
 import { useMotionPreference } from "./motion-preferences";
+
+function subscribeDevice(update: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
+const deviceSnapshot = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const defaultMotion = () => false;
+export function useDeviceReducedMotion() {
+  return useSyncExternalStore(subscribeDevice, deviceSnapshot, defaultMotion);
+}
 
 interface EntranceProps { children: ReactNode; className?: string; delay?: number; as?: "div" | "header" | "p" | "article"; variant?: "section" | "quiet" | keyof typeof motionTokens.choreography; coordinated?: boolean; respectDevicePreference?: boolean }
 
 export function Reveal({ children, className = "", delay = 0, as = "div", variant = "section", coordinated = false, respectDevicePreference = false }: EntranceProps) {
   const { reduced: pageReduced } = useMotionPreference();
-  const deviceReduced = useReducedMotion();
+  const deviceReduced = useDeviceReducedMotion();
   const reduced = pageReduced || (respectDevicePreference && deviceReduced);
   const Component = m[as];
   const timing = variant === "section" ? { duration: motionTokens.duration.entrance, distance: motionTokens.entrance.distance }

@@ -70,3 +70,25 @@
 @media (max-width: 380px) { .educationRow { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; } .educationDescription { padding-left: 18px; } .educationPeriod { font-size: 10px; } }
 
 
+
+.about .intro > p { font-size: 15px; }
+.about .profiles a, .about .skillList li { font-size: 13px; }
+.about .skillsPanel { padding: 0 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+.about .skillRow h3 { color: var(--accent); font-size: 14px; }
+
+.about .skillsPanel { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 0; border: 0; background: transparent; border-radius: 0; }
+.about .skillRow { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.about .skillRow h3 { display: flex; align-items: center; gap: 9px; }
+.about .intro > p { font-size: clamp(18px,1.65vw,23px); line-height: 1.55; letter-spacing: -.025em; color: var(--text-primary); }
+.about .companyLink { color: var(--accent); }
+.about .profiles { margin-top: 26px; }
+.education .educationLayout { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.education .educationResult { display: inline-block; color: var(--accent); font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--surface-subtle); font-weight: 650; }
+.education .educationPeriod { font: 500 12px/1.7 ui-monospace,monospace; }
+.education .educationRow { grid-template-columns: 96px minmax(0,1fr); gap: 14px; }
+.education .educationDescription h3 { font-size: 18px; }
+.education .certificateList { gap: 10px; }
+.education .certificate { position: relative; padding: 16px 16px 16px 60px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.certificate > svg { position: absolute; left: 19px; top: 20px; color: var(--accent); }
+@media (max-width: 920px) { .about .aboutLayout, .education .educationLayout { grid-template-columns: minmax(0,1fr); gap: 32px; } }
+@media (max-width: 560px) { .about .skillsPanel { grid-template-columns: minmax(0,1fr); } .about .skillRow { padding: 16px; gap: 6px; } .education .educationRow { grid-template-columns: 76px minmax(0,1fr); gap: 8px; } }

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "./icons";
+import { ArrowUpRight, Layers, Braces, Database, Wrench } from "./icons";
 import { SocialBrandIcon } from "./social-brand-icon";
 import type { Profile, SkillGroup } from "../content/portfolio";
 import { Reveal } from "./motion";
@@ -20,12 +20,14 @@ export function AboutSection({ profile, skillGroups, standalone = false }: { pro
         <nav className={styles.profiles} aria-label="Professional and coding profiles">{profileGroups.map((group, index) => !!group.length && <div className={styles.profileGroup} key={index}>{group.map(social => <a className={index === 0 ? styles.primaryProfile : undefined} href={social.url} key={social.label} target="_blank" rel="noreferrer"><SocialBrandIcon name={social.label} className={styles.brandIcon} /><span>{social.label}</span><ArrowUpRight size={12} aria-hidden="true" /></a>)}</div>)}</nav>
       </Reveal>
       <Reveal variant="quiet" respectDevicePreference className={styles.skillsPanel}>
-        {skillGroups.map(group => <article className={styles.skillRow} key={group.title}>
-          <h3>{group.title}</h3>
+        {skillGroups.map((group, index) => {
+          const Icon = [Layers, Braces, Database, Wrench][index] ?? Layers;
+          return <article className={styles.skillRow} key={group.title}>
+          <h3><Icon size={19} aria-hidden="true" />{group.title}</h3>
           <div className={styles.skillContent}>
             <ul className={styles.skillList} aria-label={`${group.title} technologies`}>{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
           </div>
-        </article>)}
+        </article>})}
       </Reveal>
     </div>
   </section>;

@@ -25,6 +25,7 @@ export function ProjectCard({ project, featured = false, delay = 0 }: { project:
       <div className={styles.body}>
         <div className={styles.meta}><span className={styles.category}><span className={styles.number}>{project.number}</span>{project.kind}</span>{featured && <span className={styles.featuredLabel}>Featured</span>}</div>
         <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
+        {project.slug === "auto-auth" && <p className={styles.concept}>Preview shows a landing-page concept</p>}
         <p className={styles.summary}>{project.cardSummary ?? project.summary}</p>
         <dl className={styles.role}><dt>My role</dt><dd>{project.contribution}</dd></dl>
         <ul className={styles.technologies} aria-label={`${project.title} technologies`}>{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { m, MotionConfig, useAnimationControls, useMotionValue, useSpring, useTransform, type Variants } from "motion/react";
+import { Hand } from "./icons";
 import { useDesktopInteraction } from "./interaction-preferences";
 import styles from "./developer-robot.module.css";
 
@@ -71,12 +72,12 @@ export function VectorRobot() {
   const id = useId().replace(/:/g, "");
   const root = useRef<HTMLDivElement>(null);
   const pointerEnabled = useDesktopInteraction({ respectMotionPreference: false });
+  const greetingRun = useRef(0);
+  const replayTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const tabVisible = useSyncExternalStore(subscribeVisibility, visibleSnapshot, serverSnapshot);
   const [inView, setInView] = useState(false);
   const gesture = useAnimationControls();
-  const active = inView && tabVisible;
-  const greetingRun = useRef(0);
-  const replayTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const active = tabVisible && (inView || !("IntersectionObserver" in window));
   const restartFrame = useRef<number | undefined>(undefined);
   const x = useMotionValue(0), y = useMotionValue(0);
   const lookX = useSpring(x, { stiffness: 130, damping: 20 });
@@ -88,7 +89,7 @@ export function VectorRobot() {
 
   useEffect(() => {
     if (!root.current) return;
-    if (!("IntersectionObserver" in window)) { setInView(true); return; }
+    if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0 });
     observer.observe(root.current);
     return () => observer.disconnect();
@@ -96,32 +97,30 @@ export function VectorRobot() {
   useEffect(() => {
     if (!active || !pointerEnabled) { x.set(0); y.set(0); }
   }, [active, pointerEnabled, x, y]);
-  const replayGreeting = useCallback(function replay() {
-    const run = ++greetingRun.current;
+  const stopGreeting = useCallback(() => {
+    ++greetingRun.current;
     clearTimeout(replayTimer.current);
     if (restartFrame.current !== undefined) cancelAnimationFrame(restartFrame.current);
     gesture.stop();
+  }, [gesture]);
+  const replayGreeting = useCallback(function replay() {
+    stopGreeting();
+    const run = greetingRun.current;
     gesture.set("rest");
     // Commit the resting joints before restarting. Reusing an infinite target
     // in the same frame could leave the hand waiting for its next loop.
     restartFrame.current = requestAnimationFrame(() => {
       restartFrame.current = undefined;
       void gesture.start("greet").then(() => {
-        if (run !== greetingRun.current) return;
-        replayTimer.current = setTimeout(replay, 8200);
+        if (run === greetingRun.current) replayTimer.current = setTimeout(replay, 8200);
       });
     });
-  }, [gesture]);
+  }, [gesture, stopGreeting]);
   useEffect(() => {
     if (active) replayGreeting();
     else gesture.set("rest");
-    return () => {
-      ++greetingRun.current;
-      clearTimeout(replayTimer.current);
-      if (restartFrame.current !== undefined) cancelAnimationFrame(restartFrame.current);
-      gesture.stop();
-    };
-  }, [active, gesture, replayGreeting]);
+    return stopGreeting;
+  }, [active, gesture, replayGreeting, stopGreeting]);
   const paint = (name: string) => `url(#${id}-${name})`;
 
   return <MotionConfig reducedMotion="never"><div ref={root} className={styles.robot} data-active={active}
@@ -133,7 +132,7 @@ export function VectorRobot() {
     }} onPointerLeave={() => { x.set(0); y.set(0); }} onPointerCancel={() => { x.set(0); y.set(0); }}>
     <div className={styles.greetingSlot}>
       <m.div className={styles.greeting} initial="rest" animate={gesture} variants={gestures.greeting}>
-        <strong>Hi, I’m Akshay.</strong>
+        <strong>Hi, I&apos;m Akshay.</strong>{" "}
         <span>Nice to meet you.</span>
       </m.div>
     </div>
@@ -278,7 +277,10 @@ export function VectorRobot() {
     <div className={styles.sceneFooter}>
     <div className={styles.caption}><span className={styles.captionLine} aria-hidden="true" /><span>A little curiosity.<br /><strong>A lot of building.</strong></span></div>
     <div className={styles.controls}>
-      <button type="button" className={styles.hello} onClick={replayGreeting} disabled={!active} title="Replay the robot’s wave and greeting">Say hello<span aria-hidden="true">↗</span></button>
+      <button type="button" className={styles.hello} onClick={replayGreeting} disabled={!active}
+        title="Replay the robot’s wave and greeting">
+        <Hand size={15} aria-hidden="true" />Say hello
+      </button>
     </div>
     </div>
   </div></MotionConfig>;

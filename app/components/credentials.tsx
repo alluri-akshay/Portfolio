@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "./icons";
+import { ArrowUpRight, Award } from "./icons";
 import type { Credential } from "../content/portfolio";
 import { Reveal } from "./motion";
 import styles from "@/app/components/profile-sections.module.css";
@@ -26,6 +26,7 @@ export function CredentialsSection({ credentials }: { credentials: Credential[] 
       {!!certifications.length && <Reveal variant="quiet" className={styles.certifications}>
         <div className={styles.heading}><h2>Certifications</h2></div>
         <div className={styles.certificateList}>{certifications.map(credential => <article className={styles.certificate} key={`${credential.title}-${credential.institution}`}>
+          <Award size={22} aria-hidden="true" />
           <h3>{credential.title}</h3>
           <p>{credential.institution}</p>
           {credential.detail && <p>{credential.detail}</p>}

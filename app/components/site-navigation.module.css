@@ -19,7 +19,7 @@
 .header :global(.themeOptionVisual) { min-height: 0; padding: 0; border-radius: 50%; transition: none; }
 .utilities :global(.themeOptionVisual) { height: 100%; }
 .header :global(.themeOptionVisual > svg) { width: 15px; height: 15px; }
-.header :global(.themeOption[aria-pressed="true"] .themeOptionVisual) { color: var(--text-primary); background: var(--surface); box-shadow: none; }
+.header :global(.themeOption[aria-pressed="true"] .themeOptionVisual) { color: var(--text-primary); background: var(--surface); box-shadow: var(--shadow-soft); }
 .header :global(.navCta) { height: var(--header-control-height); min-height: var(--header-control-height); border: 0; border-radius: 8px; padding: 0 12px; gap: 8px; font-size: 12px; line-height: 1; font-weight: 650; box-shadow: none; transition: none; white-space: nowrap; flex-shrink: 0; }
 .header :global(.navCta > svg) { width: 14px; height: 14px; flex-shrink: 0; }
 .header :global(.navCta:hover) { background: var(--accent-hover); }
@@ -32,3 +32,9 @@
 @media (pointer: coarse) { .utilities { --header-control-height: 48px; } }
 @media (max-width: 760px) { .header :global(.nav) { gap: 16px; } .identity { gap: 10px; } .monogram { width: 32px; height: 32px; } .name { font-size: 13px; } }
 @media (max-width: 360px) { .identity { gap: 8px; } .name { font-size: 12px; } .header :global(.menuButton) { padding-inline: 10px; } }
+
+.header :global(.desktopNavigation) { margin-left: auto; gap: 20px; }
+.header :global(.navLinks) { gap: clamp(18px,1.8vw,28px); }
+.header :global(.navLinks a), .header :global(.navLinks .navResume), .header :global(.navCta) { font-size: 13px; }
+.header :global(.navLinks a[aria-current]) { color: var(--accent); }
+@media (min-width: 1191px) { .header :global(.nav) { gap: 16px; } }

@@ -37,6 +37,9 @@ export function CaseStudy({ project, nextProject }: { project: Project; nextProj
         </dl>
       </aside>
     </div>
+    <nav className={styles.chapters} aria-label="Case study contents">
+      {project.caseStudy.map(section => <a key={section.id} href={`#case-${section.id}`}>{section.title}</a>)}
+    </nav>
     <div className={styles.sections}>
       {project.caseStudy.map((section, index) => <section className={styles.section} aria-labelledby={`case-${section.id}`} key={section.id}>
         <Reveal variant="quiet" className={styles.sectionHeading}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h2 id={`case-${section.id}`}>{section.title}</h2></Reveal>

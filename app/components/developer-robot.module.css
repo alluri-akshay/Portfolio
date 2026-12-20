@@ -1,11 +1,30 @@
-.robot { width: 100%; }
+.robot {
+  --greeting-height: 64px;
+  --scene-gap: 8px;
+  --controls-height: 44px;
+  width: 100%;
+}
 /* Keep the layout stable, but bring the bubble into the SVG's empty top space. */
-.greetingSlot { position: relative; z-index: 2; height: 64px; display: flex; justify-content: center; align-items: flex-end; transform: translateY(4px); }
+.greetingSlot { position: relative; z-index: 2; min-height: var(--greeting-height); display: flex; justify-content: center; align-items: flex-end; transform: translateY(4px); }
 .greeting { position: relative; max-width: calc(100% - 24px); padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-soft); text-align: center; pointer-events: none; }
 .greeting::after { content: ""; position: absolute; width: 8px; height: 8px; bottom: -5px; left: calc(50% - 4px); background: var(--surface); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transform: rotate(45deg); }
 .greeting strong { display: block; color: var(--text-primary); font-size: 12px; font-weight: 600; line-height: 1.5; }
 .greeting > span { display: block; color: var(--text-secondary); font-size: 10px; line-height: 1.5; }
-.scene { position: relative; width: 100%; margin-top: 8px; aspect-ratio: 48 / 47; isolation: isolate; perspective: 1000px; }
+.scene {
+  position: relative;
+  width: 100%;
+  margin: var(--scene-gap) auto 0;
+  aspect-ratio: 48 / 47;
+  isolation: isolate;
+  perspective: 1000px;
+}
+@media (min-width: 850px) {
+  .robot {
+    --scene-height: calc(var(--robot-room) - var(--greeting-height) - var(--scene-gap) - var(--controls-height));
+    max-width: max(230px, var(--scene-height) * 48 / 47);
+    margin-inline: auto;
+  }
+}
 .halo { position: absolute; inset: 13% 6% 7%; z-index: -1; border-radius: 50%; background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 9%, transparent), transparent 68%); }
 .character { position: absolute; inset: 0; top: clamp(-24px, -1.5vw, -12px); bottom: clamp(12px, 1.5vw, 24px); transform-style: preserve-3d; }
 .character svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -20,7 +39,7 @@
 .robot .eyes { transform-box: fill-box; transform-origin: center; animation: blink 7s linear infinite !important; }
 .robot .headDrift { transform-origin: 300px 245px; animation: headDrift 8s ease-in-out infinite !important; }
 .robot .gaze { animation: gaze 8s ease-in-out infinite !important; }
-.sceneFooter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; max-width: 330px; min-height: 44px; margin-inline: auto; }
+.sceneFooter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; max-width: 330px; min-height: var(--controls-height); margin-inline: auto; }
 .caption { display: flex; align-items: flex-start; min-width: 0; gap: 8px; font-size: 9px; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
 .caption strong { color: var(--text-primary); font-weight: 600; }
 .captionLine { flex: none; width: 12px; height: 1px; margin-top: 6px; background: var(--accent); }
@@ -40,3 +59,28 @@
 @keyframes gaze { 0%, 15%, 100% { transform: translate(0, 0); } 35%, 45% { transform: translate(5px, -2px); } 65%, 75% { transform: translate(-4px, 1px); } }
 @media (max-width: 600px) { .sceneFooter { gap: 12px; } .caption { gap: 6px; } }
 @media (max-width: 360px) { .sceneFooter { gap: 8px; } .captionLine { display: none; } }
+
+.robot .halo {
+  inset: 7% 5% 3%;
+  border: 1px solid var(--border);
+}
+.halo::before, .halo::after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent); }
+.halo::before { top: 19%; left: 9%; }
+.halo::after { bottom: 19%; right: 9%; }
+.robot .caption, .robot .greeting > span { font-size: 12px; }
+.robot .greeting strong { font-size: 14px; }
+.robot .controls button { font-size: 13px; font-weight: 650; padding-inline: 16px; color: var(--accent); }
+.robot .hello { background: var(--surface); box-shadow: var(--shadow-soft); }
+.robot .hello::before { inset: 0; border-color: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
+.robot .hello:hover { background: var(--surface-subtle); }
+.robot[data-active="false"] :is(.float,.shadow,.eyes,.headDrift,.gaze) { animation: none !important; }
+
+.robot .sceneFooter { max-width: 390px; gap: 6px; }
+.robot .controls .hello { padding-inline: 12px; }
+.robot .scene::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(var(--border-interactive) .8px, transparent 1px) center/18px 18px; opacity: .38; mask-image: radial-gradient(ellipse, #000 40%, transparent 73%); }
+.robot .greeting { border-radius: 16px; padding: 8px 18px; }
+@media (max-width: 420px) {
+  .robot .caption { font-size: 11px; gap: 0; }
+  .robot .captionLine { display: none; }
+  .robot .controls .hello { padding-inline: 8px; font-size: 12px; }
+}

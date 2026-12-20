@@ -86,7 +86,7 @@ export const profile: Profile = {
   role: "Software developer",
   location: "Rajahmundry, India",
   introduction: "I build responsive web applications and browser automation with React and JavaScript.",
-  about: "I'm a software developer at SuperCommands, building web interfaces and browser extensions.",
+  about: "My work at SuperCommands includes web interfaces and browser extensions.",
   year: 2026,
   email: "alluriakshay878@gmail.com",
   phone: { display: "+91 73866 60463", uri: "tel:+917386660463" },

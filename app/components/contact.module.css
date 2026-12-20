@@ -18,3 +18,17 @@
 .links svg { flex: none; }
 @media (max-width: 850px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 @media (max-width: 400px) { .emailLink { font-size: 15px; } .emailRow { gap: 4px; } .links { gap: 4px 20px; margin-top: 8px; } }
+
+.section .inner { padding: clamp(20px, 4vw, 48px); border-radius: 22px; border: 1px solid var(--border); background: var(--surface); }
+.section .description { font-size: 15px; }
+.section .emailRow { flex-wrap: wrap; }
+.section:global(.contact) { padding-block: var(--section-divider-space); }
+
+.section .inner { position: relative; overflow: hidden; }
+.section .inner::before { content: ""; pointer-events: none; position: absolute; left: -170px; top: -140px; width: 360px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--border); box-shadow: 0 0 0 30px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 60px color-mix(in srgb,var(--accent) 3%,transparent); }
+.layout { position: relative; align-items: center; }
+.copy > svg { color: var(--accent); margin-bottom: 18px; }
+.copy h2 { font: italic 500 clamp(38px,4vw,58px)/1 Georgia,serif; }
+.section .emailRow { flex-wrap: nowrap; border-bottom: 1px solid var(--border); padding-block: 6px; }
+.section .links a { font-weight: 650; font-size: 13px; color: var(--text-primary); }
+@media (max-width: 370px) { .section .inner { padding: 16px; } .section .emailRow { flex-wrap: wrap; } }
