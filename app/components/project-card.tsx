@@ -3,39 +3,52 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CodeXml } from "./icons";
 import type { Project } from "../content/portfolio";
 import { Reveal } from "./motion";
-import { WorkPreview } from "@/app/components/work-preview";
+import { WorkPreview } from "./work-preview";
 import styles from "./selected-work.module.css";
 
 export function ProjectLinks({ project }: { project: Project }) {
-  return <>
-    {project.demoUrl && <a className="projectExternal" href={project.demoUrl} target="_blank" rel="noreferrer"><span>Live demo</span><ArrowUpRight size={16} aria-hidden="true" /></a>}
-    {project.repositoryUrl && <a className="projectExternal" href={project.repositoryUrl} target="_blank" rel="noreferrer"><CodeXml size={16} aria-hidden="true" /><span>Source code</span><ArrowUpRight size={15} aria-hidden="true" /></a>}
-  </>;
+  return <div className={styles.actions}>
+    <Link className={styles.primary} href={`/projects/${project.slug}`} aria-label={`View ${project.title} project`}>
+      View project <ArrowRight size={16} aria-hidden="true" />
+    </Link>
+    <div className={styles.external}>
+      {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">
+        Live demo <ArrowUpRight size={14} aria-hidden="true" /><span className="srOnly"> for {project.title}</span>
+      </a>}
+      {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}>
+        <CodeXml size={15} aria-hidden="true" /> GitHub
+      </a>}
+    </div>
+  </div>;
 }
 
-export function ProjectCard({ project, featured = false, delay = 0 }: { project: Project; featured?: boolean; delay?: number }) {
+export function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
   const image = project.images?.[0];
-  return <article id={`work-${project.slug}`} className={styles.card} data-project={project.slug}>
-    <Reveal variant="visual" className={styles.cardInner} delay={delay}>
-      <div className={styles.visual}>
-        {image ? <Link className={`projectImage ${styles.imageLink}`} href={`/projects/${project.slug}`} aria-label={`View ${project.title} project details`}>
-          <WorkPreview><Image src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized sizes="(max-width: 760px) 85vw, (max-width: 1400px) 48vw, 570px" /></WorkPreview>
-        </Link> : <p className={styles.previewFallback}>{project.title}<span>Prefill · Validate · Submit</span></p>}
+  const href = `/projects/${project.slug}`;
+  return <article data-reveal="" id={`work-${project.slug}`} data-project={project.slug} data-tone={project.tone} className={styles.chapter} aria-labelledby={`title-${project.slug}`}>
+    <div className={styles.intro}>
+      <div className={styles.meta}>
+        <span>{project.number}</span>{project.kind}
+        {featured && <strong>Featured</strong>}
       </div>
-      <div className={styles.body}>
-        <div className={styles.meta}><span className={styles.category}><span className={styles.number}>{project.number}</span>{project.kind}</span>{featured && <span className={styles.featuredLabel}>Featured</span>}</div>
-        <h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3>
-        {project.slug === "auto-auth" && <p className={styles.concept}>Preview shows a landing-page concept</p>}
-        <p className={styles.summary}>{project.cardSummary ?? project.summary}</p>
-        <dl className={styles.role}><dt>My role</dt><dd>{project.contribution}</dd></dl>
-        <ul className={styles.technologies} aria-label={`${project.title} technologies`}>{project.technologies.slice(0, 3).map(technology => <li key={technology}>{technology}</li>)}</ul>
-        <div className={styles.actions}>
-          <Link className={styles.primaryLink} href={`/projects/${project.slug}`} aria-label={`View ${project.title} project`}>View project<ArrowRight size={15} aria-hidden="true" /></Link>
-          {project.demoUrl && <a className={styles.externalLink} href={project.demoUrl} target="_blank" rel="noreferrer">Live demo<ArrowUpRight size={14} aria-hidden="true" /></a>}
-          {project.repositoryUrl && <a className={styles.externalLink} href={project.repositoryUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}><CodeXml size={14} aria-hidden="true" />GitHub</a>}
-        </div>
-      </div>
-    </Reveal>
+      <h3 id={`title-${project.slug}`}><Link href={href}>{project.title}</Link></h3>
+      <p className={styles.summary}>{project.cardSummary ?? project.summary}</p>
+    </div>
+    {image && <figure className={styles.figure}>
+      <Link className={`projectImage ${styles.imageLink}`} href={href} aria-label={`View ${project.title} project details`}>
+        <WorkPreview>
+          <Image src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized />
+        </WorkPreview>
+      </Link>
+      {project.slug === "auto-auth" && <figcaption>Preview shows a landing-page concept</figcaption>}
+    </figure>}
+    <dl className={styles.facts}>
+      <div><dt>My role</dt><dd>{project.contribution}</dd></div>
+      <div><dt className="srOnly">Built with</dt><dd>
+        <ul className={styles.stack}>{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
+      </dd></div>
+    </dl>
+    <ProjectLinks project={project} />
   </article>;
 }
 
@@ -45,9 +58,18 @@ export function SelectedWork({ projects, standalone = false }: { projects: Proje
   const ordered = featured ? [featured, ...projects.filter(project => project !== featured)] : projects;
   return <section className={`${styles.section} shell`} id="work" aria-labelledby="work-title">
     <header className={styles.heading}>
-      <Reveal variant="heading"><Heading id="work-title" tabIndex={standalone ? -1 : undefined}>Projects</Heading></Reveal>
-      <Reveal as="p" variant="quiet">What I built and how it works.</Reveal>
+      <div>
+        <Reveal><Heading id="work-title" tabIndex={standalone ? -1 : undefined}>Projects</Heading></Reveal>
+        <p>What I built and how it works.</p>
+      </div>
+      <nav className={styles.index} aria-label="Jump to project">
+        {ordered.map(project => <a key={project.slug} href={`#work-${project.slug}`}>
+          <span>{project.number}</span>{project.title}
+        </a>)}
+      </nav>
     </header>
-    <div className={styles.grid}>{ordered.map((project, index) => <ProjectCard project={project} featured={index === 0} key={project.slug} />)}</div>
+    <div className={styles.stories}>
+      {ordered.map(project => <ProjectCard project={project} featured={project === featured} key={project.slug} />)}
+    </div>
   </section>;
 }

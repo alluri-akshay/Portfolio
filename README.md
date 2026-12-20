@@ -91,15 +91,16 @@ public frontend documentation and the existing resume contribution details.
 Unverified quantitative outcomes have been omitted.
 
 The small client components own mobile navigation, email-copy feedback, section
-entrances, and pointer-responsive hero tilt. Main content stays server-rendered.
-Motion respects reduced-motion preferences and coarse pointers. Manrope is
+entrances, and the interactive robot. Main content stays server-rendered.
+Page transitions use a short opacity-only fade for reduced motion. Manrope is
 self-hosted through Fontsource, icons use Lucide, and the existing favicon and
 social graphic retain the portfolio branding.
 
-`/robots.txt` and `/sitemap.xml` use the public request origin. Set
-`PORTFOLIO_SITE_URL` to the final HTTPS origin to pin canonical/social/sitemap
-URLs when deploying behind a proxy. The dev server needs to be restarted when
-changing environment variables. Local development does not require this setting.
+The default public origin is `https://alluri-akshay.vercel.app`, matching the resume.
+Set `PORTFOLIO_SITE_URL` before building if the public HTTPS origin changes.
+Restart local development after changing it. Section links show the full homepage
+and use its canonical URL. The sitemap lists the homepage and three case studies.
+Open Graph and X use `public/alluri-akshay.png` or the relevant project preview.
 
 See [the final QA report](design-qa.md) for browser evidence and
 remaining verification limits. Personal dates, certification verification,

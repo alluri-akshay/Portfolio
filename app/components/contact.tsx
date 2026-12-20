@@ -11,7 +11,7 @@ export function ContactSection({ profile, standalone = false }: { profile: Profi
   return (
     <section className={`contact ${styles.section}`} id="contact" aria-labelledby="contact-title">
       <div className={`shell ${styles.inner}`}>
-        <Reveal variant="contact" className={styles.layout}>
+        <Reveal className={styles.layout}>
           <div className={styles.copy}>
             <Mail size={32} aria-hidden="true" />
             <Heading id="contact-title" tabIndex={standalone ? -1 : undefined}>Contact</Heading>

@@ -8,7 +8,7 @@ export function CredentialsSection({ credentials }: { credentials: Credential[] 
   const certifications = credentials.filter(credential => credential.kind === "certification");
   return <section className={`${styles.education} shell`} id="education" aria-labelledby="education-title">
     <div className={styles.educationLayout}>
-      <Reveal variant="quiet">
+      <Reveal>
         <div className={styles.heading}><h2 id="education-title">Education</h2></div>
         <ol className={styles.timeline}>
           {education.map((credential, index) => <li className={`${styles.educationRow} ${index === 0 ? styles.degree : ""}`} key={`${credential.title}-${credential.institution}`}>
@@ -23,7 +23,7 @@ export function CredentialsSection({ credentials }: { credentials: Credential[] 
           </li>)}
         </ol>
       </Reveal>
-      {!!certifications.length && <Reveal variant="quiet" className={styles.certifications}>
+      {!!certifications.length && <Reveal className={styles.certifications}>
         <div className={styles.heading}><h2>Certifications</h2></div>
         <div className={styles.certificateList}>{certifications.map(credential => <article className={styles.certificate} key={`${credential.title}-${credential.institution}`}>
           <Award size={22} aria-hidden="true" />

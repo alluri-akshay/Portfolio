@@ -112,25 +112,25 @@ export const projects: Project[] = [
     features: ["Role-based dashboards", "Reusable React components", "Responsive application workflows"],
     repositoryUrl: "https://github.com/CareerNexus-Platform/CareerNexus-Frontend",
     demoUrl: "https://carrernexus-c413a.web.app/",
-    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus public homepage with student, placement officer, and recruiter navigation", width: 1425, height: 891, caption: "The public Career Nexus landing page, captured from the live demo.", sourceUrl: "https://carrernexus-c413a.web.app/" }],
+    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus public homepage with student, placement officer, and recruiter navigation", width: 1425, height: 891, caption: "Career Nexus homepage from the live demo.", sourceUrl: "https://carrernexus-c413a.web.app/" }],
     caseStudy: [
       {
         "id": "problem",
-        "title": "The project",
-        "body": "Career Nexus is a placement-management platform with separate views for students, placement officers, and recruiters. Each role has its own application workflow."
+        "title": "Project",
+        "body": "Students, placement officers, and recruiters each get a dashboard with an application workflow tailored to their role."
       },
       {
         "id": "contribution",
-        "title": "My contribution",
+        "title": "My work",
         "bullets": [
-          "Developed role-based frontend dashboard interfaces.",
-          "Built reusable React components for shared interface patterns.",
-          "Created responsive layouts with Tailwind CSS."
+          "Built separate dashboard views for students, placement officers, and recruiters.",
+          "Created reusable React components for shared dashboard elements.",
+          "Adapted the layouts to different screen sizes with Tailwind CSS."
         ]
       },
       {
         "id": "engineering",
-        "title": "Implementation",
+        "title": "How it works",
         "decisions": [
           {
             "choice": "Role-based views",
@@ -154,25 +154,25 @@ export const projects: Project[] = [
     audience: "Healthcare providers and staff",
     features: ["Automated form prefill", "Real-time validation", "Loading and submission feedback"],
     repositoryUrl: "https://github.com/IntelliAgents-AutoAuth/frontend",
-    images: [{ src: "/projects/auto-auth-landing-concept.png", alt: "Auto Auth landing-page concept with shield-and-check branding, centered healthcare authorization headline, and healthcare professionals reviewing a tablet; not an application screenshot", width: 1586, height: 992, caption: "Landing-page and branding concept created for this portfolio, based on the documented healthcare form workflow. This is not an application screenshot or verified official branding." }],
+    images: [{ src: "/projects/auto-auth-landing-concept.png", alt: "Auto Auth landing-page concept with shield-and-check branding, centered healthcare authorization headline, and healthcare professionals reviewing a tablet; not an application screenshot", width: 1586, height: 992, caption: "Portfolio concept based on the documented form workflow. The mockup uses unofficial branding." }],
     caseStudy: [
       {
         "id": "problem",
-        "title": "The project",
-        "body": "Auto Auth is a healthcare authorization frontend. My work focused on the form experience: entering information, reviewing prefilled values, and receiving clear validation and submission feedback."
+        "title": "Project",
+        "body": "Healthcare providers and staff can review prefilled authorization forms, correct errors, and see feedback when they submit."
       },
       {
         "id": "contribution",
-        "title": "My contribution",
+        "title": "My work",
         "bullets": [
           "Built React form components with automated prefill and real-time validation.",
-          "Managed form state across multiple steps, including data binding and error handling.",
+          "Used data binding to carry form values across steps and handled input errors.",
           "Added loading indicators and submission feedback."
         ]
       },
       {
         "id": "engineering",
-        "title": "Implementation",
+        "title": "How it works",
         "decisions": [
           {
             "choice": "Prefill with validation",
@@ -197,25 +197,25 @@ export const projects: Project[] = [
     features: ["Responsive menu", "Persistent client-side cart", "React Router navigation"],
     repositoryUrl: "https://github.com/alluri-akshay/Burger-Hut",
     demoUrl: "https://burger-hut-evgk.vercel.app/",
-    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut public homepage showing its food-ordering introduction and menu action", width: 1425, height: 802, caption: "The Burger Hut homepage, captured from the public Vercel demo.", sourceUrl: "https://burger-hut-evgk.vercel.app/" }],
+    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut public homepage showing its food-ordering introduction and menu action", width: 1425, height: 802, caption: "Burger Hut homepage from the public Vercel demo.", sourceUrl: "https://burger-hut-evgk.vercel.app/" }],
     caseStudy: [
       {
         "id": "problem",
-        "title": "The project",
-        "body": "Burger Hut is a React food-ordering frontend for browsing a menu and building a cart. It demonstrates the browsing and cart experience; it does not provide server-side ordering or payments."
+        "title": "Project",
+        "body": "Visitors can browse the menu and build a cart that persists between visits. The demo has no server-side ordering or payment processing."
       },
       {
         "id": "contribution",
-        "title": "My contribution",
+        "title": "My work",
         "bullets": [
-          "Connected menu and cart views with React Router.",
-          "Implemented persistent client-side cart state using localStorage.",
+          "Connected the menu and cart with React Router.",
+          "Saved cart items in the browser with localStorage.",
           "Deployed the site to Vercel through GitHub-based continuous deployment."
         ]
       },
       {
         "id": "engineering",
-        "title": "Implementation",
+        "title": "How it works",
         "decisions": [
           {
             "choice": "React Router",

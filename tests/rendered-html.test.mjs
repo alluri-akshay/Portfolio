@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+const origin = new URL(process.env.PORTFOLIO_SITE_URL || "https://alluri-akshay.vercel.app").origin;
 const devBaseUrl = process.env.PORTFOLIO_TEST_URL;
 const worker = devBaseUrl ? undefined : (await import("../dist/server/index.js")).default;
 
@@ -24,9 +25,9 @@ test("server-renders the portfolio and its hiring information", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /<html[^>]*lang="en"/);
-  assert.match(html, /<title>Akshay Alluri \| Software Developer<\/title>/);
+  assert.match(html, /<title>Alluri Akshay \| Software Developer<\/title>/);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  for (const content of ["Akshay Alluri", "Career Nexus", "Auto Auth", "Burger Hut", "TaskLabs", "Pragati Engineering College"]) {
+  for (const content of ["Alluri Akshay", "Career Nexus", "Auto Auth", "Burger Hut", "SuperCommands", "Pragati Engineering College"]) {
     assert.ok(html.includes(content), `Missing portfolio content: ${content}`);
   }
   assert.doesNotMatch(html, /Your site is taking shape|Building your site|react-loading-skeleton/);
@@ -46,8 +47,10 @@ test("hero introduces the developer with a usable scene before hydration", async
   const html = await (await render()).text();
   assert.match(html, /Alluri Akshay/);
   assert.match(html, /Software developer/);
-  assert.match(html, /aria-label="An interactive silver robot/);
-  assert.match(html, /Explore my work/);
+  assert.match(html, /aria-label="An ivory AA robot/);
+  assert.match(html, /View projects/);
+  assert.match(html, /Say hello/);
+  assert.doesNotMatch(html, /class="(?:motionToggle|cursorFeedback)"/);
   assert.doesNotMatch(html, /<canvas\b/);
   assert.doesNotMatch(html, /<link[^>]*rel="modulepreload"[^>]*hero-3d-scene/);
 });
@@ -70,13 +73,44 @@ test("external links opened in a new tab include noreferrer", async () => {
   }
 });
 
-test("social preview uses the public forwarded origin", async () => {
-  const html = await (await render("/", {
-    "x-forwarded-host": "portfolio.example.com",
-    "x-forwarded-proto": "https",
-  })).text();
-  assert.match(html, /property="og:image" content="https:\/\/portfolio\.example\.com\/og\.png"/);
-  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+test("social previews and structured data identify the developer on every page", async () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  const pages = ["/", "/projects", "/about", "/contact", "/experience", "/projects/career-nexus", "/projects/auto-auth", "/projects/burger-hut"];
+  for (const path of pages) {
+    const html = await (await render(path, { "x-forwarded-host": "portfolio.example.com" })).text();
+    const head = html.split("</head>")[0];
+    assert.equal((head.match(/<title>/g) ?? []).length, 1);
+    assert.equal((head.match(/rel="canonical"/g) ?? []).length, 1);
+    const title = head.match(/<title>(.*?)<\/title>/)[1];
+    const tags = Object.fromEntries([...head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(m => [m[1], m[2]]));
+    titles.add(title);
+    descriptions.add(tags.description);
+    assert.ok(title.includes("Alluri Akshay") && tags.description.includes("Alluri Akshay"), path);
+    assert.equal(tags["og:url"], origin + path);
+    assert.equal(tags["og:site_name"], "Alluri Akshay");
+    assert.equal(tags["twitter:card"], "summary_large_image");
+    assert.match(tags.robots, /^index, follow/);
+    const project = path.startsWith("/projects/");
+    const image = project ? path === "/projects/auto-auth" ? path + "-landing-concept.png" : path + ".jpg" : "/alluri-akshay.png";
+    for (const prefix of ["og:", "twitter:"]) {
+      assert.equal(tags[prefix + "title"], title);
+      assert.equal(tags[prefix + "description"], tags.description);
+      assert.equal(tags[prefix + "image"], origin + image);
+      assert.ok(tags[prefix + "image:alt"]);
+    }
+    const schema = JSON.parse(html.split('<script type="application/ld+json">')[1].split("</script>")[0]);
+    const graph = schema["@graph"];
+    const person = graph.find(item => item["@type"] === "Person");
+    assert.equal(person.name, "Alluri Akshay");
+    assert.equal(person.url, origin + "/");
+    const page = graph.find(item => item["@type"] === (project ? "Article" : "ProfilePage"));
+    assert.equal((project ? page.author : page.mainEntity)["@id"], person["@id"]);
+    assert.equal(page.url, origin + (project ? path : "/"));
+    if (!project) assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name));
+  }
+  assert.equal(titles.size, pages.length);
+  assert.equal(descriptions.size, pages.length);
 });
 
 test("unknown routes return a not-found response", async () => {
@@ -96,7 +130,7 @@ test("named section routes load directly with headings, metadata, and clean navi
     for (const section of ["top", "work", "experience", "about", "education", "contact"]) {
       assert.ok(html.includes(`id="${section}"`), `Missing surrounding section ${section} at ${path}`);
     }
-    assert.ok(html.includes(`href="https://portfolio.example.com${path}"`), `Missing canonical: ${path}`);
+    assert.ok(html.includes(`rel="canonical" href="${origin}/"`), `Missing canonical: ${path}`);
     assert.doesNotMatch(html, /href="\/?#(?:work|experience|about|contact|top)"/);
   }
 });
@@ -113,11 +147,11 @@ test("each project links to a directly accessible page with its own metadata", a
     const response = await render(`/projects/${slug}`);
     assert.equal(response.status, 200, `Could not open ${slug}`);
     const html = await response.text();
-    assert.ok(html.includes(`<title>${title} | Akshay Alluri</title>`));
+    assert.ok(html.includes(`<title>${title} - `) && html.includes(" | Alluri Akshay</title>"));
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-    assert.ok(html.includes("My contribution"));
+    assert.ok(html.includes("My work"));
     assert.ok(html.includes('href="/projects"'));
-    assert.ok(html.includes("Next project:"));
+    assert.ok(html.includes("Next project"));
     assert.match(html, /property="og:image"/);
     assert.doesNotMatch(html, /href="(?:undefined|null|#)"/);
   }
@@ -128,6 +162,8 @@ test("unknown project slugs return 404 with recovery navigation", async () => {
   assert.equal(response.status, 404);
   const html = await response.text();
   assert.ok(html.includes("Page not found."));
+  assert.match(html, /<meta [^>]*content="noindex"/);
+  assert.doesNotMatch(html, /rel="canonical"/);
   assert.ok(html.includes('href="/projects"'));
 });
 
@@ -138,7 +174,7 @@ test("project section links resolve and canonical URLs match the requested page"
     for (const [, target] of html.matchAll(/\bhref="#([^"]+)"/g)) {
       assert.ok(targets.has(target), `Broken project anchor: ${slug}#${target}`);
     }
-    assert.ok(html.includes(`href="https://portfolio.example.com/projects/${slug}"`));
+    assert.ok(html.includes(`href="${origin}/projects/${slug}"`));
     assert.ok(html.includes('rel="canonical"'));
   }
 });
@@ -149,13 +185,13 @@ test("robots and sitemap include the public home and project URLs", async () => 
   assert.equal(sitemap.status, 200);
   assert.match(sitemap.headers.get("content-type") ?? "", /application\/xml/);
   const xml = await sitemap.text();
-  assert.equal((xml.match(/<url>/g) ?? []).length, 8);
-  for (const path of ["/", "/projects", "/experience", "/about", "/contact", "/projects/career-nexus", "/projects/auto-auth", "/projects/burger-hut"]) {
-    assert.ok(xml.includes(`<loc>https://portfolio.example.com${path}</loc>`));
+  assert.equal((xml.match(/<url>/g) ?? []).length, 4);
+  for (const path of ["/", "/projects/career-nexus", "/projects/auto-auth", "/projects/burger-hut"]) {
+    assert.ok(xml.includes(`<loc>${origin}${path}</loc>`));
   }
   const robots = await render("/robots.txt", headers);
   assert.equal(robots.status, 200);
-  assert.match(await robots.text(), /Sitemap: https:\/\/portfolio\.example\.com\/sitemap\.xml/);
+  assert.equal(await robots.text(), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 });
 
 test("theme initializes in the head and offers an accessible preference on every route", async () => {
@@ -166,14 +202,11 @@ test("theme initializes in the head and offers an accessible preference on every
     assert.ok(html.indexOf(initialization[0]) < html.indexOf("</head>"), "Theme must initialize before body paint");
     assert.ok(initialization[1].includes("portfolio.theme"));
     assert.ok(html.includes("<legend") && html.includes("Color theme"), "Theme group requires a legend");
-    const controls = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(match => match[0]);
-    for (const choice of ["light", "dark", "system"]) {
-      const control = controls.find(input => input.includes('value="' + choice + '"'));
+    const controls = [...html.matchAll(/<button\b[^>]*class="themeOption"[^>]*>/g)].map(match => match[0]);
+    for (const choice of ["Light", "Dark"]) {
+      const control = controls.find(button => button.includes('aria-label="' + choice + ' theme"'));
       assert.ok(control, "Missing theme choice: " + choice + " on " + path);
-      const id = control.match(/\bid="([^"]+)"/)[1];
-      assert.ok(html.includes('for="' + id + '"'), "Each radio requires an associated label");
+      assert.match(control, /aria-pressed="(true|false)"/);
     }
   }
 });
-
-

@@ -1,8 +1,7 @@
-export function siteOrigin(requestHeaders: Pick<Headers, "get">): string {
-  if (process.env.PORTFOLIO_SITE_URL) return new URL(process.env.PORTFOLIO_SITE_URL).origin;
-  const host = (requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000").split(",")[0].trim();
-  const local = host.startsWith("localhost") || host.startsWith("127.0.0.1");
-  const forwarded = requestHeaders.get("x-forwarded-proto")?.split(",")[0].trim();
-  const protocol = forwarded === "https" || forwarded === "http" ? forwarded : local ? "http" : "https";
-  return new URL(`${protocol}://${host}`).origin;
+// The portfolio linked from the published resume. Never trust an incoming Host for SEO.
+const origin = new URL(process.env.PORTFOLIO_SITE_URL || "https://alluri-akshay.vercel.app").origin;
+
+export function siteUrl(path = "/") {
+  const slash = process.env.PORTFOLIO_STATIC_EXPORT === "1" && path !== "/" && !path.includes(".");
+  return origin + path + (slash ? "/" : "");
 }

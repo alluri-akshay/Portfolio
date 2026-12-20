@@ -1,3 +1,5 @@
+import { PortfolioSchema } from "./components/structured-data";
+import { pageMetadata } from "./lib/metadata";
 import { AboutSection } from "./components/about";
 import { ContactSection } from "./components/contact";
 import { CredentialsSection } from "./components/credentials";
@@ -8,8 +10,12 @@ import { SiteFooter } from "./components/site-footer";
 import { SiteNavigation } from "./components/site-navigation";
 import { credentials, experiences, profile, projects, skillGroups } from "./content/portfolio";
 
+export const metadata = pageMetadata(
+  "Alluri Akshay | Software Developer",
+  "Alluri Akshay builds responsive web applications and browser automation with React and JavaScript. Explore projects, experience and contact details.",
+);
+
 export default function Home() {
-  const person = { "@context": "https://schema.org", "@type": "Person", name: profile.name, jobTitle: profile.role, sameAs: profile.socials.map((social) => social.url) };
   return <>
     <SiteNavigation profile={profile} home />
     <main id="main-content" tabIndex={-1}>
@@ -22,7 +28,7 @@ export default function Home() {
       <div className="sectionDivider shell" aria-hidden="true" />
       <CredentialsSection credentials={credentials} />
       <ContactSection profile={profile} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      <PortfolioSchema />
     </main>
     <SiteFooter profile={profile} />
   </>;
