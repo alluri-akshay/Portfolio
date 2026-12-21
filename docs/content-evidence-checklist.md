@@ -46,7 +46,7 @@ The exact frontend repositories were inspected during the final implementation:
 - Burger Hut: https://github.com/alluri-akshay/Burger-Hut
 
 The current Career Nexus demo supplied by the owner is https://careernexusio.vercel.app/.
-The current Burger Hut demo supplied by the owner is https://burger-hut-gamma.vercel.app/.
+The current Burger Hut demo supplied by the owner is https://burgerhut-gamma.vercel.app/.
 The original Career Nexus and Burger Hut screenshot sources were
 https://carrernexus-c413a.web.app/ and https://burger-hut-evgk.vercel.app/.
 Their public home screens were captured and added to the portfolio. Auto Auth

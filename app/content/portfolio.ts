@@ -196,7 +196,7 @@ export const projects: Project[] = [
     audience: "People browsing a menu and building an order",
     features: ["Responsive menu", "Persistent client-side cart", "React Router navigation"],
     repositoryUrl: "https://github.com/alluri-akshay/Burger-Hut",
-    demoUrl: "https://burger-hut-gamma.vercel.app/",
+    demoUrl: "https://burgerhut-gamma.vercel.app/",
     images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut public homepage showing its food-ordering introduction and menu action", width: 1425, height: 802, caption: "Burger Hut homepage preview." }],
     caseStudy: [
       {
