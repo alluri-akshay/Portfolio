@@ -45,7 +45,9 @@ The exact frontend repositories were inspected during the final implementation:
 - Auto Auth: https://github.com/IntelliAgents-AutoAuth/frontend
 - Burger Hut: https://github.com/alluri-akshay/Burger-Hut
 
-Working demos were found through the Career Nexus and Burger Hut repositories:
+The current Career Nexus demo supplied by the owner is https://careernexusio.vercel.app/.
+The current Burger Hut demo supplied by the owner is https://burger-hut-gamma.vercel.app/.
+The original Career Nexus and Burger Hut screenshot sources were
 https://carrernexus-c413a.web.app/ and https://burger-hut-evgk.vercel.app/.
 Their public home screens were captured and added to the portfolio. Auto Auth
 has no linked public demo; its page uses the public documentation and existing

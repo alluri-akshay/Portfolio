@@ -111,8 +111,8 @@ export const projects: Project[] = [
     audience: "Students, placement officers, and recruiters",
     features: ["Role-based dashboards", "Reusable React components", "Responsive application workflows"],
     repositoryUrl: "https://github.com/CareerNexus-Platform/CareerNexus-Frontend",
-    demoUrl: "https://carrernexus-c413a.web.app/",
-    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus public homepage with student, placement officer, and recruiter navigation", width: 1425, height: 891, caption: "Career Nexus homepage from the live demo.", sourceUrl: "https://carrernexus-c413a.web.app/" }],
+    demoUrl: "https://careernexusio.vercel.app/",
+    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus public homepage with student, placement officer, and recruiter navigation", width: 1425, height: 891, caption: "Career Nexus homepage preview." }],
     caseStudy: [
       {
         "id": "problem",
@@ -196,8 +196,8 @@ export const projects: Project[] = [
     audience: "People browsing a menu and building an order",
     features: ["Responsive menu", "Persistent client-side cart", "React Router navigation"],
     repositoryUrl: "https://github.com/alluri-akshay/Burger-Hut",
-    demoUrl: "https://burger-hut-evgk.vercel.app/",
-    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut public homepage showing its food-ordering introduction and menu action", width: 1425, height: 802, caption: "Burger Hut homepage from the public Vercel demo.", sourceUrl: "https://burger-hut-evgk.vercel.app/" }],
+    demoUrl: "https://burger-hut-gamma.vercel.app/",
+    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut public homepage showing its food-ordering introduction and menu action", width: 1425, height: 802, caption: "Burger Hut homepage preview." }],
     caseStudy: [
       {
         "id": "problem",
