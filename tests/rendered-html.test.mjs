@@ -8,7 +8,7 @@ const worker = devBaseUrl ? undefined : (await import("../dist/server/index.js")
 
 async function render(path = "/", headers = {}) {
   if (devBaseUrl) {
-    return fetch(new URL(path, devBaseUrl), { headers: { accept: "text/html", ...headers } });
+    return fetch(new URL(path, devBaseUrl), { headers: { accept: "text/html", ...headers }, redirect: "manual" });
   }
   return worker.fetch(
     new Request(`http://localhost${path}`, {
@@ -76,7 +76,7 @@ test("external links opened in a new tab include noreferrer", async () => {
 test("social previews and structured data identify the developer on every page", async () => {
   const titles = new Set();
   const descriptions = new Set();
-  const pages = ["/", "/projects", "/about", "/contact", "/experience", "/projects/career-nexus", "/projects/auto-auth", "/projects/burger-hut"];
+  const pages = ["/", "/projects", "/about", "/contact", "/experience"];
   for (const path of pages) {
     const html = await (await render(path, { "x-forwarded-host": "portfolio.example.com" })).text();
     const head = html.split("</head>")[0];
@@ -91,8 +91,7 @@ test("social previews and structured data identify the developer on every page",
     assert.equal(tags["og:site_name"], "Alluri Akshay");
     assert.equal(tags["twitter:card"], "summary_large_image");
     assert.match(tags.robots, /^index, follow/);
-    const project = path.startsWith("/projects/");
-    const image = project ? path === "/projects/auto-auth" ? path + "-landing-concept.png" : path + ".jpg" : "/alluri-akshay.png";
+    const image = "/alluri-akshay.png";
     for (const prefix of ["og:", "twitter:"]) {
       assert.equal(tags[prefix + "title"], title);
       assert.equal(tags[prefix + "description"], tags.description);
@@ -104,10 +103,10 @@ test("social previews and structured data identify the developer on every page",
     const person = graph.find(item => item["@type"] === "Person");
     assert.equal(person.name, "Alluri Akshay");
     assert.equal(person.url, origin + "/");
-    const page = graph.find(item => item["@type"] === (project ? "Article" : "ProfilePage"));
-    assert.equal((project ? page.author : page.mainEntity)["@id"], person["@id"]);
-    assert.equal(page.url, origin + (project ? path : "/"));
-    if (!project) assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name));
+    const page = graph.find(item => item["@type"] === "ProfilePage");
+    assert.equal(page.mainEntity["@id"], person["@id"]);
+    assert.equal(page.url, origin + "/");
+    assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name));
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
@@ -135,25 +134,25 @@ test("named section routes load directly with headings, metadata, and clean navi
   }
 });
 
-test("each project links to a directly accessible page with its own metadata", async () => {
-  const homeHtml = await (await render()).text();
-  const projectPages = [
-    ["career-nexus", "Career Nexus"],
-    ["auto-auth", "Auto Auth"],
-    ["burger-hut", "Burger Hut"],
+test("each project has a concise card with the available external links", async () => {
+  const html = await (await render("/projects")).text();
+  const projectCards = [
+    ["career-nexus", "Career Nexus", "https://careernexusio.vercel.app/"],
+    ["auto-auth", "Auto Auth", null],
+    ["burger-hut", "Burger Hut", "https://burgerhut-gamma.vercel.app/"],
   ];
-  for (const [slug, title] of projectPages) {
-    assert.ok(homeHtml.includes(`href="/projects/${slug}"`));
-    const response = await render(`/projects/${slug}`);
-    assert.equal(response.status, 200, `Could not open ${slug}`);
-    const html = await response.text();
-    assert.ok(html.includes(`<title>${title} - `) && html.includes(" | Alluri Akshay</title>"));
-    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-    assert.ok(html.includes("My work"));
-    assert.ok(html.includes('href="/projects"'));
-    assert.ok(html.includes("Next project"));
-    assert.match(html, /property="og:image"/);
-    assert.doesNotMatch(html, /href="(?:undefined|null|#)"/);
+  for (const [slug, title, demo] of projectCards) {
+    const start = html.indexOf(`id="work-${slug}"`);
+    assert.ok(start >= 0, slug);
+    const card = html.slice(start, html.indexOf("</article>", start));
+    assert.ok(card.includes(title));
+    assert.ok(card.includes(`aria-label="${title} technology stack"`));
+    assert.ok(card.includes("/projects/" + slug));
+    assert.ok(card.includes("github.com/"));
+    if (demo) assert.ok(card.includes(demo));
+    else assert.doesNotMatch(card, /Live demo/);
+    assert.doesNotMatch(card, /My role|View project|View project details/);
+    assert.ok(!card.includes(`href="/projects/${slug}"`));
   }
 });
 
@@ -167,35 +166,30 @@ test("unknown project slugs return 404 with recovery navigation", async () => {
   assert.ok(html.includes('href="/projects"'));
 });
 
-test("project section links resolve and canonical URLs match the requested page", async () => {
+test("old case study URLs permanently redirect to their project cards", async () => {
   for (const slug of ["career-nexus", "auto-auth", "burger-hut"]) {
-    const html = await (await render(`/projects/${slug}`, { "x-forwarded-host": "portfolio.example.com", "x-forwarded-proto": "https" })).text();
-    const targets = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
-    for (const [, target] of html.matchAll(/\bhref="#([^"]+)"/g)) {
-      assert.ok(targets.has(target), `Broken project anchor: ${slug}#${target}`);
-    }
-    assert.ok(html.includes(`href="${origin}/projects/${slug}"`));
-    assert.ok(html.includes('rel="canonical"'));
+    const response = await render(`/projects/${slug}`);
+    assert.equal(response.status, 308);
+    assert.equal(new URL(response.headers.get("location"), origin).pathname, "/");
+    assert.equal(new URL(response.headers.get("location"), origin).hash, `#work-${slug}`);
   }
 });
 
-test("robots and sitemap include the public home and project URLs", async () => {
+test("robots and sitemap include the public canonical homepage", async () => {
   const headers = { "x-forwarded-host": "portfolio.example.com", "x-forwarded-proto": "https" };
   const sitemap = await render("/sitemap.xml", headers);
   assert.equal(sitemap.status, 200);
   assert.match(sitemap.headers.get("content-type") ?? "", /application\/xml/);
   const xml = await sitemap.text();
-  assert.equal((xml.match(/<url>/g) ?? []).length, 4);
-  for (const path of ["/", "/projects/career-nexus", "/projects/auto-auth", "/projects/burger-hut"]) {
-    assert.ok(xml.includes(`<loc>${origin}${path}</loc>`));
-  }
+  assert.equal((xml.match(/<url>/g) ?? []).length, 1);
+  assert.ok(xml.includes(`<loc>${origin}/</loc>`));
   const robots = await render("/robots.txt", headers);
   assert.equal(robots.status, 200);
   assert.equal(await robots.text(), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 });
 
 test("theme initializes in the head and offers an accessible preference on every route", async () => {
-  for (const path of ["/", "/projects/career-nexus", "/projects/auto-auth", "/projects/burger-hut", "/missing-portfolio-page"]) {
+  for (const path of ["/", "/projects", "/about", "/experience", "/contact", "/missing-portfolio-page"]) {
     const html = await (await render(path)).text();
     const initialization = html.match(/<script[^>]*id="portfolio-theme-init"[^>]*>([\s\S]*?)<\/script>/);
     assert.ok(initialization, "Missing theme initialization: " + path);

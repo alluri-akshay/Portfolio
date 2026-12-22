@@ -81,9 +81,8 @@ information required before writing project case studies or publishing stronger
 outcome claims. [The Phase 1 baseline](docs/phase-one-baseline.md) records the
 technical fixes and browser observations.
 
-All five implementation phases are now represented: a working baseline, typed
-content and shared sections, a refined responsive home page, three case studies,
-and motion/accessibility/SEO polish. Edit portfolio content in
+The portfolio uses typed content and shared sections, a refined responsive home
+page, three concise project previews, and motion/accessibility/SEO polish. Edit portfolio content in
 `app/content/portfolio.ts`. Repository, demo, screenshot, and certificate
 verification controls render only when supplied. Project screenshots for Career
 Nexus and Burger Hut were captured from their public demos; Auto Auth uses its
@@ -99,8 +98,9 @@ social graphic retain the portfolio branding.
 The default public origin is `https://alluri-akshay.vercel.app`, matching the resume.
 Set `PORTFOLIO_SITE_URL` before building if the public HTTPS origin changes.
 Restart local development after changing it. Section links show the full homepage
-and use its canonical URL. The sitemap lists the homepage and three case studies.
-Open Graph and X use `public/alluri-akshay.png` or the relevant project preview.
+and use its canonical URL. The sitemap lists the homepage. Former project detail
+URLs redirect to their corresponding cards. Open Graph and X use
+`public/alluri-akshay.png`.
 
 See [the final QA report](design-qa.md) for browser evidence and
 remaining verification limits. Personal dates, certification verification,

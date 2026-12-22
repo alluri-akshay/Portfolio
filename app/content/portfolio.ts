@@ -86,7 +86,7 @@ export const profile: Profile = {
   role: "Software developer",
   location: "Rajahmundry, India",
   introduction: "I build responsive web applications and browser automation with React and JavaScript.",
-  about: "My work at SuperCommands includes web interfaces and browser extensions.",
+  about: "My experience at SuperCommands includes building reusable React interfaces and integrating Chrome extension APIs.",
   year: 2026,
   email: "alluriakshay878@gmail.com",
   phone: { display: "+91 73866 60463", uri: "tel:+917386660463" },
@@ -94,8 +94,6 @@ export const profile: Profile = {
   socials: [
     { label: "GitHub", url: "https://github.com/alluri-akshay" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri" },
-    { label: "LeetCode", url: "https://leetcode.com/u/alluriakshay/" },
-    { label: "HackerRank", url: "https://www.hackerrank.com/profile/alluriakshay878" },
   ],
 };
 
@@ -112,7 +110,7 @@ export const projects: Project[] = [
     features: ["Role-based dashboards", "Reusable React components", "Responsive application workflows"],
     repositoryUrl: "https://github.com/CareerNexus-Platform/CareerNexus-Frontend",
     demoUrl: "https://careernexusio.vercel.app/",
-    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus public homepage with student, placement officer, and recruiter navigation", width: 1425, height: 891, caption: "Career Nexus homepage preview." }],
+    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus homepage with a terracotta-accented career workspace introduction and links for students, recruiters, and institutions", width: 1425, height: 865, caption: "Career Nexus homepage preview.", sourceUrl: "https://careernexusio.vercel.app/" }],
     caseStudy: [
       {
         "id": "problem",
@@ -197,7 +195,7 @@ export const projects: Project[] = [
     features: ["Responsive menu", "Persistent client-side cart", "React Router navigation"],
     repositoryUrl: "https://github.com/alluri-akshay/Burger-Hut",
     demoUrl: "https://burgerhut-gamma.vercel.app/",
-    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut public homepage showing its food-ordering introduction and menu action", width: 1425, height: 802, caption: "Burger Hut homepage preview." }],
+    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut homepage with a large cheeseburger photograph, lavender hero, yellow menu button, and burger menu cards", width: 1425, height: 865, caption: "Burger Hut homepage preview.", sourceUrl: "https://burgerhut-gamma.vercel.app/" }],
     caseStudy: [
       {
         "id": "problem",
@@ -237,9 +235,9 @@ export const experiences: Experience[] = [{
   focus: "Browser extensions & application development",
   technologies: ["React", "Chrome extension APIs", "Git & GitHub"],
   contributions: [
-    { title: "Application interfaces", description: "Building reusable React interfaces and browser automation for a productivity platform." },
-    { title: "Browser integrations", description: "Connecting storage, runtime messaging, tabs, and background service workers through Chrome APIs." },
-    { title: "Team collaboration", description: "Contributing through product reviews, code reviews, and GitHub workflows." },
+    { title: "Application interfaces", description: "Built reusable React interfaces and browser automation." },
+    { title: "Chrome integrations", description: "Integrated storage, messaging, tabs, and service workers using Chrome APIs." },
+    { title: "Team collaboration", description: "Contributed to product reviews, code reviews, and GitHub workflows." },
   ],
 }];
 

@@ -17,15 +17,12 @@ export const metadata = pageMetadata(
 
 export default function Home() {
   return <>
-    <SiteNavigation profile={profile} home />
+    <SiteNavigation home />
     <main id="main-content" tabIndex={-1}>
       <Hero profile={profile} />
       <SelectedWork projects={projects} />
-      <div className="sectionDivider shell" aria-hidden="true" />
       <ExperienceSection experiences={experiences} />
-      <div className="sectionDivider shell" aria-hidden="true" />
       <AboutSection profile={profile} skillGroups={skillGroups} />
-      <div className="sectionDivider shell" aria-hidden="true" />
       <CredentialsSection credentials={credentials} />
       <ContactSection profile={profile} />
       <PortfolioSchema />

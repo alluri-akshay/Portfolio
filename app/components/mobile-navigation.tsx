@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useIsPresent } from "motion/react";
-import { ArrowUpRight, Download, Menu, X } from "./icons";
+import { Menu, X } from "./icons";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SectionLinks } from "./section-navigation";
@@ -9,7 +9,7 @@ import { useMotionPreference } from "./motion-preferences";
 import { motionTokens } from "../lib/motion-tokens";
 import { ThemeControl } from "./theme-preferences";
 
-function MenuPanel({ id, home, resumeUrl, email, close }: { id: string; home: boolean; resumeUrl: string; email: string; close: () => void }) {
+function MenuPanel({ id, home, close }: { id: string; home: boolean; close: () => void }) {
   const present = useIsPresent();
   const { reduced } = useMotionPreference();
   return <m.div id={id} className="mobileMenu" inert={!present} aria-hidden={!present}
@@ -18,18 +18,16 @@ function MenuPanel({ id, home, resumeUrl, email, close }: { id: string; home: bo
     exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6, transition: { duration: motionTokens.duration.exit, ease: "easeIn" } }}
     transition={{ duration: reduced ? 0 : motionTokens.duration.navigation, ease: motionTokens.easeOut }}>
     <SectionLinks home={home} mobile onNavigate={close} />
-    <a href={resumeUrl} download onClick={close}>Download resume<Download size={18} aria-hidden="true" /></a>
-    <a href={`mailto:${email}`} onClick={close}>Let&apos;s talk<ArrowUpRight size={18} aria-hidden="true" /></a>
     <div className="mobileTheme"><ThemeControl /></div>
   </m.div>;
 }
 
-export function MobileNavigation({ home, resumeUrl, email }: { home: boolean; resumeUrl: string; email: string }) {
+export function MobileNavigation({ home }: { home: boolean }) {
   const pathname = usePathname();
-  return <MobileNavigationMenu key={pathname} home={home} resumeUrl={resumeUrl} email={email} />;
+  return <MobileNavigationMenu key={pathname} home={home} />;
 }
 
-function MobileNavigationMenu({ home, resumeUrl, email }: { home: boolean; resumeUrl: string; email: string }) {
+function MobileNavigationMenu({ home }: { home: boolean }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const button = useRef<HTMLButtonElement>(null);
@@ -54,6 +52,6 @@ function MobileNavigationMenu({ home, resumeUrl, email }: { home: boolean; resum
       onClick={() => setOpen(!open)}>
       {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}<span>Menu</span>
     </button>
-    <AnimatePresence initial={false}>{open && <MenuPanel key={menuId} id={menuId} home={home} resumeUrl={resumeUrl} email={email} close={close} />}</AnimatePresence>
+    <AnimatePresence initial={false}>{open && <MenuPanel key={menuId} id={menuId} home={home} close={close} />}</AnimatePresence>
   </div>;
 }

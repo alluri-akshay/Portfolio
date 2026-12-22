@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -15,14 +15,12 @@ function cleanGenerated(target, name) {
 cleanGenerated(stage, ".static-export");
 mkdirSync(stage);
 cpSync(path.join(root, "app"), path.join(stage, "app"), { recursive: true, filter: source => {
-  const relative = path.relative(path.join(root, "app"), source).split(path.sep)[0];
-  return !["chatgpt-auth.ts"].includes(relative);
+  const relative = path.relative(path.join(root, "app"), source).split(path.sep);
+  return relative[0] !== "chatgpt-auth.ts" && !(relative[0] === "projects" && relative[1] === "[slug]");
 } });
 cpSync(path.join(root, "public"), path.join(stage, "public"), { recursive: true });
 for (const name of ["package.json", "package-lock.json", "tsconfig.json"]) cpSync(path.join(root, name), path.join(stage, name));
 writeFileSync(path.join(stage, "next.config.mjs"), 'export default { output: "export", trailingSlash: true, images: { unoptimized: true } };\n');
-const projectsPath = path.join(stage, "app/projects/[slug]/page.tsx");
-writeFileSync(projectsPath, readFileSync(projectsPath, "utf8") + '\nexport function generateStaticParams() { return projects.map(project => ({ slug: project.slug })); }\n');
 const require = createRequire(import.meta.url);
 const result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"), "build", stage, "--webpack"], {
   cwd: root, stdio: "inherit", env: { ...process.env, PORTFOLIO_STATIC_EXPORT: "1", NEXT_TELEMETRY_DISABLED: "1" },
@@ -30,9 +28,16 @@ const result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
 const built = path.join(stage, "out");
-for (const name of ["robots.txt", "sitemap.xml", "alluri-akshay.png", "index.html", "projects/index.html", "experience/index.html", "about/index.html", "contact/index.html", "projects/career-nexus/index.html", "projects/auto-auth/index.html", "projects/burger-hut/index.html", "Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf"]) {
+for (const name of ["robots.txt", "sitemap.xml", "alluri-akshay.png", "index.html", "projects/index.html", "experience/index.html", "about/index.html", "contact/index.html", "Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf"]) {
   if (!existsSync(path.join(built, name))) throw new Error(`Missing export: ${name}`);
 }
 cleanGenerated(output, "out");
 cpSync(built, output, { recursive: true });
+// Static hosts cannot issue the server redirect, so keep a minimal fallback for old bookmarks.
+for (const slug of ["career-nexus", "auto-auth", "burger-hut"]) {
+  const directory = path.join(output, "projects", slug);
+  const destination = `/#work-${slug}`;
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(path.join(directory, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${destination}"><title>Projects | Alluri Akshay</title></head><body><a href="${destination}">View project on the portfolio</a></body></html>`);
+}
 console.log("Static portfolio exported to", output);
