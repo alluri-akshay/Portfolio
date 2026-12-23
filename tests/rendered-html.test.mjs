@@ -125,6 +125,7 @@ test("social previews and structured data identify the developer on every page",
     ]);
     assert.match(head, /rel="icon" href="\/favicon\.ico"/);
     assert.match(head, /rel="icon" href="\/favicon-48x48\.png"/);
+    assert.match(head.match(/<link rel="icon"[^>]+>/)?.[0] ?? "", /href="\/favicon-96x96\.png"[^>]*sizes="96x96"[^>]*type="image\/png"/);
     assert.match(head, /rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
     const page = graph.find(item => item["@type"] === "ProfilePage");
     assert.equal(page.mainEntity["@id"], person["@id"]);
@@ -133,7 +134,12 @@ test("social previews and structured data identify the developer on every page",
     assert.equal(page.inLanguage, "en-IN");
     assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/);
     assert.ok(Number.isFinite(Date.parse(page.dateModified)));
-    assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name && item.inLanguage === "en-IN"));
+    const websites = graph.filter(item => item["@type"] === "WebSite");
+    assert.equal(websites.length, 1);
+    assert.equal(websites[0].name, person.name);
+    assert.equal(websites[0].url, origin + "/");
+    assert.equal(websites[0].inLanguage, "en-IN");
+    assert.deepEqual(websites[0].alternateName, ["Alluri Akshay Portfolio", new URL(origin).hostname]);
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);

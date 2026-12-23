@@ -53,7 +53,7 @@ function JsonLd({ graph }: { graph: object[] }) {
 export function PortfolioSchema() {
   return <JsonLd graph={[
     person,
-    { "@type": "WebSite", "@id": siteUrl() + "#website", name: profile.name, alternateName: "Alluri Akshay Portfolio", url: siteUrl(), inLanguage: "en-IN", publisher: { "@id": person["@id"] } },
+    { "@type": "WebSite", "@id": siteUrl() + "#website", name: profile.name, alternateName: ["Alluri Akshay Portfolio", new URL(siteUrl()).hostname], url: siteUrl(), inLanguage: "en-IN", publisher: { "@id": person["@id"] } },
     { "@type": "ProfilePage", "@id": siteUrl() + "#profile", name: portfolioTitle, description: portfolioDescription, url: siteUrl(), inLanguage: "en-IN", dateModified: siteLastModified, mainEntity: { "@id": person["@id"] }, isPartOf: { "@id": siteUrl() + "#website" } },
   ]} />;
 }

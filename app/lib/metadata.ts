@@ -36,11 +36,10 @@ export function pageMetadata(title: string, description: string, path = "/", pro
     robots: "index, follow, max-image-preview:large",
     icons: {
       icon: [
-        { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
-        { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-        { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
         { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
         { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+        { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+        { url: "/favicon.ico", type: "image/vnd.microsoft.icon", sizes: "16x16 32x32 48x48" },
       ],
       apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
     },
