@@ -28,7 +28,7 @@ const result = spawnSync(process.execPath, [require.resolve("next/dist/bin/next"
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
 const built = path.join(stage, "out");
-for (const name of ["robots.txt", "sitemap.xml", "alluri-akshay.png", "index.html", "projects/index.html", "experience/index.html", "about/index.html", "contact/index.html", "Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf"]) {
+for (const name of ["robots.txt", "sitemap.xml", "alluri-akshay-sapphire.jpg", "index.html", "projects/index.html", "experience/index.html", "about/index.html", "contact/index.html", "Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf"]) {
   if (!existsSync(path.join(built, name))) throw new Error(`Missing export: ${name}`);
 }
 cleanGenerated(output, "out");

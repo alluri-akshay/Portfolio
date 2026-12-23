@@ -1,5 +1,5 @@
 import { PortfolioSchema } from "./components/structured-data";
-import { pageMetadata } from "./lib/metadata";
+import { pageMetadata, portfolioDescription, portfolioTitle } from "./lib/metadata";
 import { AboutSection } from "./components/about";
 import { ContactSection } from "./components/contact";
 import { CredentialsSection } from "./components/credentials";
@@ -10,10 +10,7 @@ import { SiteFooter } from "./components/site-footer";
 import { SiteNavigation } from "./components/site-navigation";
 import { credentials, experiences, profile, projects, skillGroups } from "./content/portfolio";
 
-export const metadata = pageMetadata(
-  "Alluri Akshay | Software Developer",
-  "Alluri Akshay builds responsive web applications and browser automation with React and JavaScript. Explore projects, experience and contact details.",
-);
+export const metadata = pageMetadata(portfolioTitle, portfolioDescription);
 
 export default function Home() {
   return <>

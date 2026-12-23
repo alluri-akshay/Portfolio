@@ -25,7 +25,7 @@ test("server-renders the portfolio and its hiring information", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /<html[^>]*lang="en"/);
-  assert.match(html, /<title>Alluri Akshay \| Software Developer<\/title>/);
+  assert.match(html, /<title>Alluri Akshay \| Software Developer Portfolio<\/title>/);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   for (const content of ["Alluri Akshay", "Career Nexus", "Auto Auth", "Burger Hut", "SuperCommands", "Pragati Engineering College"]) {
     assert.ok(html.includes(content), `Missing portfolio content: ${content}`);
@@ -91,7 +91,11 @@ test("social previews and structured data identify the developer on every page",
     assert.equal(tags["og:site_name"], "Alluri Akshay");
     assert.equal(tags["twitter:card"], "summary_large_image");
     assert.match(tags.robots, /^index, follow/);
-    const image = "/alluri-akshay.png";
+    const image = "/alluri-akshay-sapphire.jpg";
+    assert.equal(tags["og:image:width"], "1200");
+    assert.equal(tags["og:image:height"], "630");
+    assert.equal(tags["og:image:type"], "image/jpeg");
+    assert.equal(tags["og:locale"], "en_IN");
     for (const prefix of ["og:", "twitter:"]) {
       assert.equal(tags[prefix + "title"], title);
       assert.equal(tags[prefix + "description"], tags.description);
@@ -103,13 +107,17 @@ test("social previews and structured data identify the developer on every page",
     const person = graph.find(item => item["@type"] === "Person");
     assert.equal(person.name, "Alluri Akshay");
     assert.equal(person.url, origin + "/");
+    assert.deepEqual(person.sameAs, ["https://github.com/alluri-akshay", "https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri"]);
     const page = graph.find(item => item["@type"] === "ProfilePage");
     assert.equal(page.mainEntity["@id"], person["@id"]);
     assert.equal(page.url, origin + "/");
+    assert.equal(page.name, "Alluri Akshay | Software Developer Portfolio");
     assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name));
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
+  const cover = await readFile(new URL("../public/alluri-akshay-sapphire.jpg", import.meta.url));
+  assert.deepEqual([...cover.subarray(0, 3)], [255, 216, 255]);
 });
 
 test("unknown routes return a not-found response", async () => {

@@ -87,6 +87,12 @@ The portfolio presents all sections on the homepage. Named section URLs navigate
 
 The default public origin is `https://alluri-akshay.vercel.app`. Set `PORTFOLIO_SITE_URL` before building if that origin changes. The Vercel build uses Nitro's Vercel adapter, while the default build uses the Cloudflare adapter.
 
+## Social sharing and search indexing
+
+The site's Open Graph and X card metadata use a 1200 × 630 Midnight Sapphire cover at `public/alluri-akshay-sapphire.jpg`. The canonical homepage, crawler rules, sitemap, and profile structured data identify the public portfolio.
+
+For Google Search Console, add the HTTPS URL-prefix property `https://alluri-akshay.vercel.app/`, then verify ownership. If using HTML tag verification, set the provided content value as the `GOOGLE_SITE_VERIFICATION` environment variable for the production build. Redeploy, verify ownership, submit `sitemap.xml`, and request indexing of the homepage through URL Inspection.
+
 ## Contact
 
 **Alluri Akshay** · Software Developer
