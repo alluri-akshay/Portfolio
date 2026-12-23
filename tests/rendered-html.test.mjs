@@ -47,7 +47,7 @@ test("hero introduces the developer with a usable scene before hydration", async
   const html = await (await render()).text();
   assert.match(html, /Alluri Akshay/);
   assert.match(html, /Software developer/);
-  assert.match(html, /aria-label="An ivory AA robot/);
+  assert.match(html, /aria-label="A silver AA robot with sapphire-blue eyes/);
   assert.match(html, /View projects/);
   assert.match(html, /Say hello/);
   assert.doesNotMatch(html, /class="(?:motionToggle|cursorFeedback)"/);
@@ -117,7 +117,7 @@ test("unknown routes return a not-found response", async () => {
 });
 
 test("named section routes load directly with headings, metadata, and clean navigation", async () => {
-  const routes = [["/projects", "Projects"], ["/experience", "Experience"], ["/about", "About &amp; skills"], ["/contact", "Reach me by email or LinkedIn."]];
+  const routes = [["/projects", "Projects"], ["/experience", "Experience"], ["/about", "About &amp; skills"], ["/contact", "Open to new opportunities and collaborations."]];
   const home = await (await render()).text();
   for (const [path, heading] of routes) {
     assert.ok(home.includes(`href="${path}"`));

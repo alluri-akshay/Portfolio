@@ -110,7 +110,7 @@ export const projects: Project[] = [
     features: ["Role-based dashboards", "Reusable React components", "Responsive application workflows"],
     repositoryUrl: "https://github.com/CareerNexus-Platform/CareerNexus-Frontend",
     demoUrl: "https://careernexusio.vercel.app/",
-    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus homepage with a terracotta-accented career workspace introduction and links for students, recruiters, and institutions", width: 1425, height: 865, caption: "Career Nexus homepage preview.", sourceUrl: "https://careernexusio.vercel.app/" }],
+    images: [{ src: "/projects/career-nexus.jpg", alt: "Career Nexus homepage with a terracotta-accented career workspace introduction and links for students, recruiters, and institutions", width: 1280, height: 800, caption: "Career Nexus homepage preview.", sourceUrl: "https://careernexusio.vercel.app/" }],
     caseStudy: [
       {
         "id": "problem",
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     audience: "Healthcare providers and staff",
     features: ["Automated form prefill", "Real-time validation", "Loading and submission feedback"],
     repositoryUrl: "https://github.com/IntelliAgents-AutoAuth/frontend",
-    images: [{ src: "/projects/auto-auth-landing-concept.png", alt: "Auto Auth landing-page concept with shield-and-check branding, centered healthcare authorization headline, and healthcare professionals reviewing a tablet; not an application screenshot", width: 1586, height: 992, caption: "Portfolio concept based on the documented form workflow. The mockup uses unofficial branding." }],
+    images: [{ src: "/projects/auto-auth-landing-concept.jpg", alt: "Auto Auth landing-page concept with shield-and-check branding, centered healthcare authorization headline, and healthcare professionals reviewing a tablet; not an application screenshot", width: 1280, height: 800, caption: "Portfolio concept based on the documented form workflow. The mockup uses unofficial branding." }],
     caseStudy: [
       {
         "id": "problem",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     features: ["Responsive menu", "Persistent client-side cart", "React Router navigation"],
     repositoryUrl: "https://github.com/alluri-akshay/Burger-Hut",
     demoUrl: "https://burgerhut-gamma.vercel.app/",
-    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut homepage with a large cheeseburger photograph, lavender hero, yellow menu button, and burger menu cards", width: 1425, height: 865, caption: "Burger Hut homepage preview.", sourceUrl: "https://burgerhut-gamma.vercel.app/" }],
+    images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut homepage with a large cheeseburger photograph, lavender hero, yellow menu button, and burger menu cards", width: 1280, height: 800, caption: "Burger Hut homepage preview.", sourceUrl: "https://burgerhut-gamma.vercel.app/" }],
     caseStudy: [
       {
         "id": "problem",

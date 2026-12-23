@@ -25,7 +25,7 @@ export function pageMetadata(title: string, description: string, path = "/", pro
     // Section routes scroll to anchors in the same complete portfolio document.
     alternates: { canonical: project ? siteUrl(path) : siteUrl() },
     robots: "index, follow, max-image-preview:large",
-    icons: { icon: { url: "/favicon.svg?v=aa-1", type: "image/svg+xml", sizes: "any" } },
+    icons: { icon: { url: "/favicon.svg?v=aa-2", type: "image/svg+xml", sizes: "any" } },
     openGraph: {
       title,
       description,

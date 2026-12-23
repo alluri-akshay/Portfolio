@@ -1,124 +1,94 @@
-# Akshay Alluri Portfolio
+# Alluri Akshay — Portfolio
 
-A public software developer portfolio highlighting React projects,
-browser automation experience, education, certifications, and contact details.
-The home page contains Career Nexus, Auto Auth, and Burger Hut, each with a
-shareable project overview at `/projects/career-nexus`, `/projects/auto-auth`,
-and `/projects/burger-hut`.
+A personal software developer portfolio showcasing my work in responsive web applications, React, and browser automation. It brings together my projects, professional experience, technical skills, education, and certifications in a single responsive website.
 
-## Local development
+[Live portfolio](https://alluri-akshay.vercel.app/) · [GitHub](https://github.com/alluri-akshay) · [LinkedIn](https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri)
+
+## Highlights
+
+- **Midnight Sapphire themes** with light and dark modes, saved preferences, and system-color support.
+- Responsive layouts for mobile, tablet, and desktop, with a floating navigation bar.
+- Interactive AA robot with animated greetings and sapphire-blue styling.
+- Project previews, technology stacks, live demos, and GitHub links.
+- Professional experience, technical skills, education, and certifications.
+- Direct email contact, clipboard copying, and resume download.
+- Server-rendered content, accessible navigation, reduced-motion support, and search and social metadata.
+
+## Featured projects
+
+| Project | Description | Links |
+| --- | --- | --- |
+| **Career Nexus** | Role-based placement dashboards for students, placement officers, and recruiters. | [Live demo](https://careernexusio.vercel.app/) · [GitHub](https://github.com/CareerNexus-Platform/CareerNexus-Frontend) |
+| **Auto Auth** | Healthcare authorization frontend with guided forms, automated prefill, validation, and submission feedback. | [GitHub](https://github.com/IntelliAgents-AutoAuth/frontend) |
+| **Burger Hut** | Responsive food-ordering frontend with a browsable menu and persistent client-side cart. | [Live demo](https://burgerhut-gamma.vercel.app/) · [GitHub](https://github.com/alluri-akshay/Burger-Hut) |
+
+The Career Nexus and Burger Hut previews come from their public demos. Auto Auth uses an illustrative landing-page concept based on the documented workflow.
+
+## Technology stack
+
+- **Frontend** — React 19, TypeScript, Vinext, and Next-compatible routing on Vite.
+- **Styling** — CSS Modules, CSS custom properties, Tailwind CSS 4, and self-hosted Manrope typography.
+- **Interaction** — Motion, SVG artwork, and Lucide icons.
+- **Deployment** — Vercel, with a Cloudflare build adapter also available.
+- **Quality** — TypeScript, ESLint, and Node.js regression tests.
+
+## Getting started
 
 Requires Node.js **22.13.0 or later** and npm.
 
 ```sh
+git clone https://github.com/alluri-akshay/portfolio.git
+cd portfolio
 npm ci
-npm run dev -- --host 127.0.0.1
+npm run dev -- --hostname 127.0.0.1
 ```
 
-The default preview is `http://localhost:3000/`. Use the URL printed by the
-server if that port is occupied. Keep the terminal running while inspecting
-the portfolio. The resume is served at `/Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf`.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000), or use the address printed by the development server.
 
-## Checks against the running development server
+### Available commands
 
-```sh
-npm run typecheck
-npm run lint
-npm run test:dev
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm run build` | Create a production build. |
+| `npm run start` | Preview the production build. |
+| `npm run typecheck` | Check TypeScript types. |
+| `npm run lint` | Run ESLint. |
+| `npm run test:theme` | Test theme initialization and preferences. |
+| `npm run test:dev` | Test the running development server. |
+| `npm test` | Run theme tests, build, and test the production output. |
 
-`test:dev` runs ten regression tests against `http://localhost:3000/` and
-does not build or load production output. Set `PORTFOLIO_TEST_URL` to use a
-different running server. The checks cover portfolio content, navigation,
-resume/contact links, metadata, project routes, not-found responses, canonicals,
-robots, and the sitemap.
-Browser layout, keyboard behavior, and downloads need browser verification in
-addition to the HTML tests.
-
-For a future production verification, `npm test` builds and runs the same
-checks against the production worker. `npm run build` and `npm run start`
-remain available for release work; routine development uses the checks above.
+The live-server checks default to port 3000. Set `PORTFOLIO_TEST_URL` if the development server uses a different address.
 
 ## Project structure
 
-| Location | Responsibility |
-| --- | --- |
-| `app/page.tsx` | Home-page composition using shared sections |
-| `app/content/portfolio.ts` | Typed profile, projects, experience, skills, and credentials |
-| `app/components/` | Reusable navigation, footer, sections, cards, and project layout |
-| `app/projects/[slug]/page.tsx` | Project lookup, metadata, and shareable overview routes |
-| `app/not-found.tsx` | Recovery links for unknown pages/projects |
-| `app/globals.css` | Palette, typography, layout, and responsive styles |
-| `app/layout.tsx` | Document shell and social/search metadata |
-| `app/lib/metadata.ts` | Shared home/project metadata with forwarded-origin images |
-| `public/` | Resume PDF, social preview image, and static assets |
-| `worker/index.ts` | Cloudflare worker and image optimization entry point |
-| `worker-env.d.ts` | Optional project binding types |
-| `vite.config.ts` | Vinext/Vite with Cloudflare and Vercel deployment adapters |
-| `tests/` | Production rendered-HTML regression checks |
-| `docs/` | Content evidence checklist and browser baseline |
+```text
+app/
+  components/         Shared sections, navigation, motion, and robot
+  content/            Typed portfolio content and project information
+  lib/                Theme preferences, metadata, and utilities
+  globals.css         Centralized theme tokens and shared styles
+  layout.tsx          Root document and providers
+  page.tsx            Portfolio homepage
+public/
+  brands/             Company logos
+  certifications/     Certification issuer logos
+  projects/           Project previews
+  skills/             Technology icons
+  ...                 Resume and social preview assets
+tests/                Theme and rendered-page regression tests
+```
 
-React 19 and TypeScript run through Vinext's Next-compatible routing on Vite.
-Tailwind CSS 4 uses its Vite plugin, while the current design primarily uses
-custom CSS. Vercel builds use Nitro's Vercel preset; other builds retain the
-Cloudflare adapter.
-Cloudflare runtime types come from the pinned `@cloudflare/workers-types`
-development dependency.
+## Customization and deployment
 
-## Optional starter infrastructure
+Portfolio content is maintained in [app/content/portfolio.ts](app/content/portfolio.ts). The Midnight Sapphire palette and shared design tokens are maintained in [app/globals.css](app/globals.css), with component styles alongside their respective components.
 
-The public page does not use a database or sign-in. `db/`, `drizzle/`, and
-`examples/d1/` are retained optional database infrastructure; D1 and R2 bindings
-are currently disabled. `app/chatgpt-auth.ts` contains optional authentication
-helpers and is not used by the portfolio. Add database tables and run
-`npm run db:generate` only if a later feature actually needs persistence.
-Do not add authentication to public portfolio content.
+The portfolio presents all sections on the homepage. Named section URLs navigate to their respective content, and former project-detail URLs redirect to the corresponding project card.
 
-## Content and design baseline
+The default public origin is `https://alluri-akshay.vercel.app`. Set `PORTFOLIO_SITE_URL` before building if that origin changes. The Vercel build uses Nitro's Vercel adapter, while the default build uses the Cloudflare adapter.
 
-See [the content evidence checklist](docs/content-evidence-checklist.md) for the
-information required before writing project case studies or publishing stronger
-outcome claims. [The Phase 1 baseline](docs/phase-one-baseline.md) records the
-technical fixes and browser observations.
+## Contact
 
-The portfolio uses typed content and shared sections, a refined responsive home
-page, three concise project previews, and motion/accessibility/SEO polish. Edit portfolio content in
-`app/content/portfolio.ts`. Repository, demo, screenshot, and certificate
-verification controls render only when supplied. Project screenshots for Career
-Nexus and Burger Hut were captured from their public demos; Auto Auth uses its
-public frontend documentation and the existing resume contribution details.
-Unverified quantitative outcomes have been omitted.
+**Alluri Akshay** · Software Developer
 
-The small client components own mobile navigation, email-copy feedback, section
-entrances, and the interactive robot. Main content stays server-rendered.
-Page transitions use a short opacity-only fade for reduced motion. Manrope is
-self-hosted through Fontsource, icons use Lucide, and the existing favicon and
-social graphic retain the portfolio branding.
-
-The default public origin is `https://alluri-akshay.vercel.app`, matching the resume.
-Set `PORTFOLIO_SITE_URL` before building if the public HTTPS origin changes.
-Restart local development after changing it. Section links show the full homepage
-and use its canonical URL. The sitemap lists the homepage. Former project detail
-URLs redirect to their corresponding cards. Open Graph and X use
-`public/alluri-akshay.png`.
-
-See [the final QA report](design-qa.md) for browser evidence and
-remaining verification limits. Personal dates, certification verification,
-Auto Auth demo imagery, and measured outcomes still need owner confirmation.
-
-## Troubleshooting
-
-- If the process cannot spawn child processes (`EPERM`), run the development
-  command in a shell that permits Vite and Cloudflare's local runtime to start.
-- If Cloudflare types are missing, run `npm ci`; do not replace Worker APIs
-  with untyped shims.
-- Vite/Cloudflare local state is stored in `.vinext/` and `.wrangler/`; builds
-  are written to `dist/`. These generated directories are not source files.
-
-## Creative showcase refinement
-
-The October 2026 refinement includes a fresh [Phase 1 audit](docs/creative-phase-one/README.md) and implemented [Phase 2 typography and layout](docs/creative-phase-two.md), with before/after screenshots and validation details.
-
-[Phases 3 and 4](docs/creative-phase-three-four.md) add distinctive project chapters, a labeled workflow illustration, and richer motion with reduced-motion alternatives.
-
-[Phase 5 content and cursor refinement](docs/creative-phase-five.md) explains the decisions, research, validation, and remaining evidence needs.
+[Email](mailto:alluriakshay878@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri) · [GitHub](https://github.com/alluri-akshay)

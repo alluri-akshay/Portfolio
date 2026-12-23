@@ -1,7 +1,15 @@
 import { ArrowUpRight, Award } from "./icons";
+import Image from "next/image";
 import type { Credential } from "../content/portfolio";
 import { Reveal } from "./motion";
 import styles from "@/app/components/profile-sections.module.css";
+
+const issuerLogos: Record<string, string> = {
+  SAP: "sap",
+  Infosys: "infosys",
+  Salesforce: "salesforce",
+  HackerRank: "hackerrank",
+};
 
 export function CredentialsSection({ credentials }: { credentials: Credential[] }) {
   const education = credentials.filter(credential => credential.kind === "education");
@@ -26,11 +34,17 @@ export function CredentialsSection({ credentials }: { credentials: Credential[] 
       {!!certifications.length && <Reveal className={styles.certifications}>
         <div className={styles.heading}><h2>Certifications</h2></div>
         <div className={styles.certificateList}>{certifications.map(credential => <article className={styles.certificate} key={`${credential.title}-${credential.institution}`}>
-          <Award size={22} aria-hidden="true" />
-          <h3>{credential.title}</h3>
-          <p>{credential.institution}</p>
-          {credential.detail && <p>{credential.detail}</p>}
-          {credential.verificationUrl && <a className={styles.credentialLink} href={credential.verificationUrl} target="_blank" rel="noreferrer" aria-label={`View ${credential.title} credential`}>View credential<ArrowUpRight size={13} aria-hidden="true" /></a>}
+          <span className={styles.certificateLogo}>
+            {issuerLogos[credential.institution]
+              ? <Image src={`/certifications/${issuerLogos[credential.institution]}.svg`} alt="" width={36} height={28} unoptimized />
+              : <Award size={22} aria-hidden="true" />}
+          </span>
+          <div className={styles.certificateHeading}>
+            <h3>{credential.title}</h3>
+            <p>{credential.institution}</p>
+            {credential.detail && <p>{credential.detail}</p>}
+            {credential.verificationUrl && <a className={styles.credentialLink} href={credential.verificationUrl} target="_blank" rel="noreferrer" aria-label={`View ${credential.title} credential`}>View credential<ArrowUpRight size={13} aria-hidden="true" /></a>}
+          </div>
         </article>)}</div>
       </Reveal>}
     </div>
