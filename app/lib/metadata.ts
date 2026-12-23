@@ -4,6 +4,7 @@ import { siteUrl } from "./site-origin";
 
 export const portfolioTitle = "Alluri Akshay | Software Developer Portfolio";
 export const portfolioDescription = "Explore Alluri Akshay's software developer portfolio, including React projects, browser automation experience at SuperCommands, technical skills, and resume.";
+export const siteLastModified = "2026-12-23";
 
 const shareImage = {
   url: siteUrl("/alluri-akshay-sapphire.jpg"),
@@ -28,10 +29,21 @@ export function pageMetadata(title: string, description: string, path = "/", pro
     title,
     description,
     authors: [{ name: profile.name }],
+    creator: profile.name,
+    publisher: profile.name,
     // Section routes scroll to anchors in the same complete portfolio document.
     alternates: { canonical: project ? siteUrl(path) : siteUrl() },
     robots: "index, follow, max-image-preview:large",
-    icons: { icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" } },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+        { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+        { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+        { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+        { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    },
     ...(googleVerification ? { verification: { google: googleVerification } } : {}),
     openGraph: {
       title,

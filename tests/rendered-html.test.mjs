@@ -106,13 +106,32 @@ test("social previews and structured data identify the developer on every page",
     const graph = schema["@graph"];
     const person = graph.find(item => item["@type"] === "Person");
     assert.equal(person.name, "Alluri Akshay");
+    assert.deepEqual(person.alternateName, [
+      "Alluri Sri Akshay Satya Srinivas",
+      "Sri Akshay Satya Srinivas Alluri",
+      "Akshay Alluri",
+    ]);
     assert.equal(person.url, origin + "/");
-    assert.deepEqual(person.sameAs, ["https://github.com/alluri-akshay", "https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri"]);
+    assert.equal(person.image, origin + "/alluri-akshay-sapphire.jpg");
+    assert.equal(person.alumniOf?.name, "Pragati Engineering College");
+    assert.equal(person.hasCredential?.length, 4);
+    assert.ok(person.knowsAbout.includes("React.js") && person.knowsAbout.includes("Browser automation"));
+    assert.deepEqual(person.sameAs, [
+      "https://github.com/alluri-akshay",
+      "https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri",
+      "https://leetcode.com/u/alluriakshay/",
+      "https://www.hackerrank.com/profile/alluriakshay878",
+    ]);
+    assert.match(head, /rel="icon" href="\/favicon\.ico"/);
+    assert.match(head, /rel="icon" href="\/favicon-48x48\.png"/);
+    assert.match(head, /rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
     const page = graph.find(item => item["@type"] === "ProfilePage");
     assert.equal(page.mainEntity["@id"], person["@id"]);
     assert.equal(page.url, origin + "/");
     assert.equal(page.name, "Alluri Akshay | Software Developer Portfolio");
-    assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name));
+    assert.equal(page.inLanguage, "en-IN");
+    assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name && item.inLanguage === "en-IN"));
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
@@ -191,6 +210,7 @@ test("robots and sitemap include the public canonical homepage", async () => {
   const xml = await sitemap.text();
   assert.equal((xml.match(/<url>/g) ?? []).length, 1);
   assert.ok(xml.includes(`<loc>${origin}/</loc>`));
+  assert.match(xml, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   const robots = await render("/robots.txt", headers);
   assert.equal(robots.status, 200);
   assert.equal(await robots.text(), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
