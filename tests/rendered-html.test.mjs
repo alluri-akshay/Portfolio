@@ -131,7 +131,8 @@ test("social previews and structured data identify the developer on every page",
     assert.equal(page.url, origin + "/");
     assert.equal(page.name, "Alluri Akshay | Software Developer Portfolio");
     assert.equal(page.inLanguage, "en-IN");
-    assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/);
+    assert.ok(Number.isFinite(Date.parse(page.dateModified)));
     assert.ok(graph.some(item => item["@type"] === "WebSite" && item.name === person.name && item.inLanguage === "en-IN"));
   }
   assert.equal(titles.size, pages.length);
