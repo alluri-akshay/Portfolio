@@ -91,6 +91,7 @@ test("social previews and structured data identify the developer on every page",
     assert.equal(tags["og:site_name"], "Alluri Akshay");
     assert.equal(tags["twitter:card"], "summary_large_image");
     assert.match(tags.robots, /^index, follow/);
+    assert.ok(tags["google-site-verification"], `Missing Google verification tag on ${path}`);
     const image = "/alluri-akshay-sapphire.jpg";
     assert.equal(tags["og:image:width"], "1200");
     assert.equal(tags["og:image:height"], "630");

@@ -23,7 +23,7 @@ export function pageMetadata(title: string, description: string, path = "/", pro
     height: preview.height,
     alt: preview.alt,
   } : shareImage;
-  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim() || "NyJSPeqP3ML6Ccs00-8jyx8D_2g4Vbf71NOBiLv-QVM";
 
   return {
     title,
