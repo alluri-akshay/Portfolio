@@ -138,6 +138,46 @@ function buildRobot() {
   return { root, head, eyes, waving, resting, labelTexture };
 }
 
+// Three.js scene objects are mutable resources owned by the renderer.
+function resizeOrthographicCamera(camera: THREE.Camera, width: number, height: number) {
+  if (camera instanceof THREE.OrthographicCamera) {
+    camera.zoom = Math.min(width / 5.6, height / 5.6);
+    camera.updateProjectionMatrix();
+  }
+}
+
+function createStudioEnvironment(gl: THREE.WebGLRenderer, scene: THREE.Scene) {
+  const pmrem = new THREE.PMREMGenerator(gl);
+  const room = new RoomEnvironment();
+  const environment = pmrem.fromScene(room, .04);
+  scene.environment = environment.texture;
+  scene.environmentIntensity = .4;
+  return () => {
+    scene.environment = null;
+    environment.dispose();
+    room.dispose();
+    pmrem.dispose();
+  };
+}
+
+function updateRobotPose(rig: ReturnType<typeof buildRobot>, now: number, amount: number, wave: number, pointerX: number, dt: number) {
+  rig.waving.shoulder.rotation.z = -.16 - amount * 1.44;
+  rig.waving.shoulder.rotation.x = -.06 - amount * .12;
+  rig.waving.elbow.rotation.z = -.09 - amount * 1.41;
+  rig.waving.wrist.rotation.z = amount * .05 + wave;
+  rig.waving.wrist.rotation.y = amount * -.08;
+  rig.waving.fingers.forEach(tip => { tip.rotation.x = -.28 * (1 - amount); });
+  rig.resting.elbow.rotation.x = -.1;
+  rig.resting.wrist.rotation.y = .5;
+  rig.resting.fingers.forEach(tip => { tip.rotation.x = -.6; });
+  rig.root.position.y = Math.sin(now * .9) * .035;
+  rig.root.rotation.z = Math.sin(now * .6) * .012;
+  rig.head.rotation.z = -.055 + amount * .035 + Math.sin(now * .6) * .012;
+  rig.head.rotation.y = THREE.MathUtils.damp(rig.head.rotation.y, pointerX * .07, 4, dt);
+  const blink = now % 6.8;
+  rig.eyes.scale.y = blink > 6.52 ? .1 + .9 * Math.abs((blink - 6.66) / .14) : 1;
+}
+
 function Studio() {
   const { gl, scene, camera, size } = useThree();
   const shadow = useMemo(() => {
@@ -149,16 +189,9 @@ function Studio() {
   }, []);
   useEffect(() => () => shadow.dispose(), [shadow]);
   useEffect(() => {
-    if (camera instanceof THREE.OrthographicCamera) {
-      camera.zoom = Math.min(size.width / 5.6, size.height / 5.6);
-      camera.updateProjectionMatrix();
-    }
+    resizeOrthographicCamera(camera, size.width, size.height);
   }, [camera, size.width, size.height]);
-  useEffect(() => {
-    const pmrem = new THREE.PMREMGenerator(gl), room = new RoomEnvironment(), environment = pmrem.fromScene(room, .04);
-    scene.environment = environment.texture; scene.environmentIntensity = .4;
-    return () => { scene.environment = null; environment.dispose(); room.dispose(); pmrem.dispose(); };
-  }, [gl, scene]);
+  useEffect(() => createStudioEnvironment(gl, scene), [gl, scene]);
   return <>
     <hemisphereLight args={["#f1fff7", "#405d4c", .6]} />
     <directionalLight position={[-3, 5, 5]} intensity={1.8} color="#f6fff9" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} shadow-bias={-.001} shadow-normalBias={.025} shadow-radius={4} />
@@ -169,7 +202,7 @@ function Studio() {
 }
 
 function RobotModel({ greeting }: { greeting: number }) {
-  const rig = useMemo(buildRobot, []);
+  const rig = useMemo(() => buildRobot(), []);
   const start = useRef(-100), previousGreeting = useRef(-1), amount = useRef(0);
   useEffect(() => () => {
     const geometries = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>();
@@ -183,18 +216,8 @@ function RobotModel({ greeting }: { greeting: number }) {
     // Raise, briefly greet, then lower. Damping also makes interrupted replays continuous.
     const target = time < 1.25 ? smooth(time / 1.25) : time < 2.7 ? 1 : 1 - smooth((time - 2.7) / 1.4);
     amount.current = THREE.MathUtils.damp(amount.current, target, 9, Math.min(dt, .05));
-    const a = amount.current, wave = time > 1.25 && time < 2.7 ? Math.sin((time - 1.25) / 1.45 * Math.PI * 4) * .105 : 0;
-    rig.waving.shoulder.rotation.z = -.16 - a * 1.44; rig.waving.shoulder.rotation.x = -.06 - a * .12;
-    rig.waving.elbow.rotation.z = -.09 - a * 1.41;
-    rig.waving.wrist.rotation.z = a * .05 + wave; rig.waving.wrist.rotation.y = a * -.08;
-    rig.waving.fingers.forEach(tip => { tip.rotation.x = -.28 * (1 - a); });
-    rig.resting.elbow.rotation.x = -.1;
-    rig.resting.wrist.rotation.y = .5;
-    rig.resting.fingers.forEach(tip => { tip.rotation.x = -.6; });
-    rig.root.position.y = Math.sin(now * .9) * .035; rig.root.rotation.z = Math.sin(now * .6) * .012;
-    rig.head.rotation.z = -.055 + a * .035 + Math.sin(now * .6) * .012;
-    rig.head.rotation.y = THREE.MathUtils.damp(rig.head.rotation.y, pointer.x * .07, 4, dt);
-    const blink = now % 6.8; rig.eyes.scale.y = blink > 6.52 ? .1 + .9 * Math.abs((blink - 6.66) / .14) : 1;
+    const wave = time > 1.25 && time < 2.7 ? Math.sin((time - 1.25) / 1.45 * Math.PI * 4) * .105 : 0;
+    updateRobotPose(rig, now, amount.current, wave, pointer.x, dt);
   });
   return <primitive object={rig.root} />;
 }

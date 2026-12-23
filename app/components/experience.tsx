@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "./icons";
 import type { Experience } from "../content/portfolio";
 import { Reveal } from "./motion";
@@ -13,7 +14,7 @@ export function ExperienceSection({ experiences, standalone = false }: { experie
       <div className={styles.roles}>{experiences.map(experience => <article key={`${experience.organization}-${experience.role}`}>
         <Reveal className={styles.card}>
           <div className={styles.company}>
-            {experience.logo && <img className={styles.logo} src={experience.logo} alt="" width={64} height={64} />}
+            {experience.logo && <Image className={styles.logo} src={experience.logo} alt="" width={64} height={64} unoptimized loading="eager" />}
             {experience.website ? <a className={styles.companyName} href={experience.website} target="_blank" rel="noreferrer">{experience.organization}<ArrowUpRight size={14} aria-hidden="true" /></a> : <strong className={styles.companyName}>{experience.organization}</strong>}
             <p className={styles.dates}>{experience.dates}</p>
           </div>
