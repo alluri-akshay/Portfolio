@@ -95,7 +95,7 @@ It is powered by **React 19**, **TypeScript**, and **Vinext** (Next.js-compatibl
       <td>React.js, React Router, localStorage, Vercel</td>
       <td>
         <a href="https://burgerhut-gamma.vercel.app/">Live Demo</a><br />
-        <a href="https://github.com/alluri-akshay/Burger-Hut">Source Code</a>
+        <a href="https://github.com/alluri-akshay/BurgerHut">Source Code</a>
       </td>
     </tr>
   </tbody>
