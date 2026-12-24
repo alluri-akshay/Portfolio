@@ -193,7 +193,7 @@ export const projects: Project[] = [
     contribution: "Frontend development · cart and navigation",
     audience: "People browsing a menu and building an order",
     features: ["Responsive menu", "Persistent client-side cart", "React Router navigation"],
-    repositoryUrl: "https://github.com/alluri-akshay/Burger-Hut",
+    repositoryUrl: "https://github.com/alluri-akshay/BurgerHut",
     demoUrl: "https://burgerhut-gamma.vercel.app/",
     images: [{ src: "/projects/burger-hut.jpg", alt: "Burger Hut homepage with a large cheeseburger photograph, lavender hero, yellow menu button, and burger menu cards", width: 1280, height: 800, caption: "Burger Hut homepage preview.", sourceUrl: "https://burgerhut-gamma.vercel.app/" }],
     caseStudy: [
