@@ -11,7 +11,7 @@ export function AboutSection({ profile, skillGroups, standalone = false }: { pro
     <Reveal className={styles.heading}><Heading id="about-title" tabIndex={standalone ? -1 : undefined}>About & skills</Heading></Reveal>
     <div className={styles.aboutLayout}>
       <Reveal className={styles.intro}>
-        <p className={styles.lead}>I build responsive web applications and practical browser automation.</p>
+        <p className={styles.lead}>I’m Alluri Sri Akshay Satya Srinivas, a software developer who builds responsive web apps and browser automation.</p>
         <p>{companyIndex < 0 ? profile.about : <>{profile.about.slice(0, companyIndex)}<a className={styles.companyLink} href="https://supercommands.com/" target="_blank" rel="noreferrer">{company}</a>{profile.about.slice(companyIndex + company.length)}</>}</p>
         <ul className={styles.focusList}>
           <li><strong>Frontend development</strong><span>Responsive interfaces and reusable React components.</span></li>
