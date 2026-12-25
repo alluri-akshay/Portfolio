@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <a href="https://alluri-akshay.vercel.app/"><img src="https://img.shields.io/badge/Live-Portfolio-4056a7?style=flat-square" alt="Live Portfolio" /></a>
+  <a href="https://alluriakshay.me/"><img src="https://img.shields.io/badge/Live-Portfolio-4056a7?style=flat-square" alt="Live Portfolio" /></a>
   <img src="https://img.shields.io/badge/React-19-202a3d?style=flat-square&logo=react&logoColor=61dafb" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-202a3d?style=flat-square&logo=typescript&logoColor=3178c6" alt="TypeScript 5.9" />
   <img src="https://img.shields.io/badge/Vite-8-202a3d?style=flat-square&logo=vite&logoColor=646cff" alt="Vite 8" />
@@ -18,8 +18,8 @@
 </p>
 
 <p>
-  <a href="https://alluri-akshay.vercel.app/"><strong>Live Site</strong></a> ·
-  <a href="https://alluri-akshay.vercel.app/Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf">Resume</a> ·
+  <a href="https://alluriakshay.me/"><strong>Live Site</strong></a> ·
+  <a href="https://alluriakshay.me/Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf">Resume</a> ·
   <a href="https://github.com/alluri-akshay">GitHub</a> ·
   <a href="https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri">LinkedIn</a> ·
   <a href="mailto:alluriakshay878@gmail.com">Email</a>
@@ -193,7 +193,7 @@ All environment variables are optional:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORTFOLIO_SITE_URL` | `https://alluri-akshay.vercel.app` | Canonical public origin used for metadata, Open Graph URLs, `robots.txt`, and `sitemap.xml`. |
+| `PORTFOLIO_SITE_URL` | `https://alluriakshay.me` | Canonical public origin used for metadata, Open Graph URLs, `robots.txt`, and `sitemap.xml`. |
 | `GOOGLE_SITE_VERIFICATION` | — | Optional Google Search Console HTML verification meta tag content. |
 | `PORTFOLIO_TEST_URL` | `http://localhost:3000` | Target base URL for `npm run test:dev` and live-server checks. |
 | `VERCEL` | — | Automatically set to `1` on Vercel to select Nitro's Vercel build adapter instead of Cloudflare. |
@@ -201,13 +201,13 @@ All environment variables are optional:
 ### Search Indexing & Social Previews
 
 - Open Graph and X Card previews use the `1200 × 630` cover at [`public/alluri-akshay-sapphire.jpg`](public/alluri-akshay-sapphire.jpg).
-- To verify ownership in **Google Search Console**, add `https://alluri-akshay.vercel.app/` as a URL-prefix property, set `GOOGLE_SITE_VERIFICATION` in your production environment if using HTML-tag verification, redeploy, and submit `/sitemap.xml`.
+- To verify ownership in **Google Search Console**, add `https://alluriakshay.me/` as a URL-prefix property, set `GOOGLE_SITE_VERIFICATION` in your production environment if using HTML-tag verification, redeploy, and submit `/sitemap.xml`.
 
 ## Contact
 
 **Alluri Akshay** · Software Developer · Rajahmundry, India
 
-- **Portfolio:** [alluri-akshay.vercel.app](https://alluri-akshay.vercel.app/)
+- **Portfolio** [alluriakshay.me](https://alluriakshay.me/)
 - **Email:** [alluriakshay878@gmail.com](mailto:alluriakshay878@gmail.com)
 - **LinkedIn:** [linkedin.com/in/sri-akshay-satya-srinivas-alluri](https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri)
 - **GitHub:** [github.com/alluri-akshay](https://github.com/alluri-akshay)

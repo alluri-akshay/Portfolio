@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const origin = new URL(process.env.PORTFOLIO_SITE_URL || "https://alluri-akshay.vercel.app").origin;
+const origin = new URL(process.env.PORTFOLIO_SITE_URL || "https://alluriakshay.me").origin;
 const devBaseUrl = process.env.PORTFOLIO_TEST_URL;
 const worker = devBaseUrl ? undefined : (await import("../dist/server/index.js")).default;
 
