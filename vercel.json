@@ -4,6 +4,12 @@
   "buildCommand": "npm run build",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "(?:www\\.alluriakshay\\.me|alluri-akshay\\.vercel\\.app)" }],
+      "destination": "https://alluriakshay.me/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "(?:www\\.alluriakshay\\.me|alluri-akshay\\.vercel\\.app)" }],
       "destination": "https://alluriakshay.me/:path*",
