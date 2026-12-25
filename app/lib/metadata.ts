@@ -4,7 +4,7 @@ import { siteUrl } from "./site-origin";
 
 export const portfolioTitle = "Alluri Akshay | Software Developer Portfolio";
 export const portfolioDescription = "Explore Alluri Akshay's software developer portfolio, including React projects, browser automation experience at SuperCommands, technical skills, and resume.";
-export const siteLastModified = "2026-12-24T11:00:58+05:30";
+export const siteLastModified = "2026-12-25T13:35:00+05:30";
 
 const shareImage = {
   url: siteUrl("/alluri-akshay-sapphire.jpg"),

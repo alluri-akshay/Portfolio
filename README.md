@@ -207,7 +207,7 @@ All environment variables are optional:
 
 **Alluri Akshay** · Software Developer · Rajahmundry, India
 
-- **Portfolio** [alluriakshay.me](https://alluriakshay.me/)
+- **Portfolio:** [alluriakshay.me](https://alluriakshay.me/)
 - **Email:** [alluriakshay878@gmail.com](mailto:alluriakshay878@gmail.com)
 - **LinkedIn:** [linkedin.com/in/sri-akshay-satya-srinivas-alluri](https://www.linkedin.com/in/sri-akshay-satya-srinivas-alluri)
 - **GitHub:** [github.com/alluri-akshay](https://github.com/alluri-akshay)
