@@ -80,12 +80,17 @@ export function VectorRobot() {
   const active = tabVisible && (inView || !("IntersectionObserver" in window));
   const restartFrame = useRef<number | undefined>(undefined);
   const x = useMotionValue(0), y = useMotionValue(0);
-  const lookX = useSpring(x, { stiffness: 130, damping: 20 });
-  const lookY = useSpring(y, { stiffness: 130, damping: 20 });
-  const headX = useTransform(lookX, value => value * .28);
-  const headY = useTransform(lookY, value => value * .2);
-  const rotateX = useTransform(lookY, value => -value * .25);
-  const rotateY = useTransform(lookX, value => value * .35);
+
+  // Subtle, natural motion: eyes glide toward the cursor, head follows gently, body stays calm.
+  const lookX = useSpring(x, { stiffness: 200, damping: 24 });
+  const lookY = useSpring(y, { stiffness: 200, damping: 24 });
+  const headX = useSpring(useTransform(x, v => v * 0.48), { stiffness: 120, damping: 22 });
+  const headY = useSpring(useTransform(y, v => v * 0.36), { stiffness: 120, damping: 22 });
+  const headTilt = useSpring(useTransform(x, v => v * 0.22), { stiffness: 110, damping: 20 });
+  const sheenShiftX = useTransform(lookX, lx => -lx * 0.32);
+  const sheenShiftY = useTransform(lookY, ly => -ly * 0.24);
+  const rotateY = useTransform(lookX, lx => lx * 0.38);
+  const rotateX = useTransform(lookY, ly => -ly * 0.3);
 
   useEffect(() => {
     if (!root.current) return;
@@ -94,8 +99,30 @@ export function VectorRobot() {
     observer.observe(root.current);
     return () => observer.disconnect();
   }, []);
+  // Full-viewport subtle gaze tracking relative to the robot's position on screen.
   useEffect(() => {
-    if (!active || !pointerEnabled) { x.set(0); y.set(0); }
+    if (!active || !pointerEnabled) { x.set(0); y.set(0); return; }
+    const onWindowPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const el = root.current;
+      if (!el) return;
+      const bounds = el.getBoundingClientRect();
+      const cx = bounds.left + bounds.width * 0.5;
+      const cy = bounds.top + bounds.height * 0.44;
+      const dx = (event.clientX - cx) / Math.max(240, window.innerWidth * 0.44);
+      const dy = (event.clientY - cy) / Math.max(200, window.innerHeight * 0.42);
+      x.set(Math.max(-14, Math.min(14, dx * 14)));
+      y.set(Math.max(-9, Math.min(9, dy * 9)));
+    };
+    const onLeave = () => { x.set(0); y.set(0); };
+    window.addEventListener("pointermove", onWindowPointerMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onWindowPointerMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("blur", onLeave);
+    };
   }, [active, pointerEnabled, x, y]);
   const stopGreeting = useCallback(() => {
     ++greetingRun.current;
@@ -123,13 +150,7 @@ export function VectorRobot() {
   }, [active, gesture, replayGreeting, stopGreeting]);
   const paint = (name: string) => `url(#${id}-${name})`;
 
-  return <MotionConfig reducedMotion="never"><div ref={root} className={styles.robot} data-active={active}
-    onPointerMove={event => {
-      if (!active || !pointerEnabled || event.pointerType !== "mouse") return;
-      const bounds = event.currentTarget.getBoundingClientRect();
-      x.set(Math.max(-10, Math.min(10, ((event.clientX - bounds.left) / bounds.width - .5) * 20)));
-      y.set(Math.max(-8, Math.min(8, ((event.clientY - bounds.top) / bounds.height - .5) * 16)));
-    }} onPointerLeave={() => { x.set(0); y.set(0); }} onPointerCancel={() => { x.set(0); y.set(0); }}>
+  return <MotionConfig reducedMotion="never"><div ref={root} className={styles.robot} data-active={active}>
     <div className={styles.greetingSlot}>
       <m.div className={styles.greeting} initial="rest" animate={gesture} variants={gestures.greeting}>
         <strong>Hi, I&apos;m Akshay.</strong>{" "}
@@ -227,7 +248,7 @@ export function VectorRobot() {
           <path d="M371 386Q383 422 365 449" stroke="var(--robot-seam)" strokeOpacity=".25" strokeWidth="2" strokeLinecap="round" />
           <rect x="283" y="465" width="37" height="8" rx="4" fill="var(--robot-seam)" />
           <rect x="285" y="467" width="33" height="4" rx="2" fill="var(--robot-light)" />
-          <m.g style={{ x: active ? headX : 0, y: active ? headY : 0 }}>
+          <m.g style={{ x: active ? headX : 0, y: active ? headY : 0, rotate: active ? headTilt : 0, originX: "300px", originY: "300px", transformBox: "view-box" }}>
             <g className={styles.headDrift}>
             <g transform="translate(36 22) scale(.88)">
             <m.g style={{ originX: "300px", originY: "300px", transformBox: "view-box" }} initial="rest" animate={gesture} variants={gestures.head}>
@@ -244,8 +265,8 @@ export function VectorRobot() {
             <path d="M229 178C271 171 337 176 373 188C403 199 414 223 411 258L407 281C401 309 372 321 303 318L239 314C205 311 184 292 185 258L187 225C188 197 201 183 229 178Z" fill="var(--robot-steel-shadow)" filter={paint("contact")} />
             <path d="M230 183C271 176 336 181 370 193C398 203 408 225 405 257L401 279C396 303 370 315 303 312L241 308C210 305 190 289 191 258L193 227C194 202 205 188 230 183Z" fill={paint("glass")} stroke="var(--robot-glass-mid)" strokeWidth="3" />
             <path d="M230 185C272 178 334 183 369 195C396 205 405 225 402 256L398 278C393 300 368 311 303 309L242 305C212 302 194 287 194 258L196 227C197 204 207 190 230 185Z" stroke={paint("rim")} strokeWidth="1" />
-            <path d="M222 192Q296 173 371 204Q391 215 395 237C367 207 275 190 210 216Q212 199 222 192Z" fill={paint("sheen")} />
-            <path d="M207 211Q213 195 234 193" stroke="white" strokeOpacity=".25" strokeWidth="3" strokeLinecap="round" />
+            <m.path style={{ x: active ? sheenShiftX : 0, y: active ? sheenShiftY : 0 }} d="M222 192Q296 173 371 204Q391 215 395 237C367 207 275 190 210 216Q212 199 222 192Z" fill={paint("sheen")} />
+            <m.path style={{ x: active ? sheenShiftX : 0, y: active ? sheenShiftY : 0 }} d="M207 211Q213 195 234 193" stroke="white" strokeOpacity=".25" strokeWidth="3" strokeLinecap="round" />
             <path d="M373 313L374 330" stroke="var(--robot-steel)" strokeOpacity=".65" strokeWidth="1" />
             <m.g style={{ x: active ? lookX : 0, y: active ? lookY : 0 }}>
               <g className={styles.gaze}>
