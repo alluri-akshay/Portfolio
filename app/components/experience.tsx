@@ -20,7 +20,7 @@ export function ExperienceSection({ experiences, standalone = false }: { experie
           </div>
           <div className={styles.details}>
             <h3>{experience.role}</h3>
-            <dl className={styles.contributions}>{experience.contributions.map(contribution => <div className={styles.contribution} key={contribution.title}><dt>{contribution.title}</dt><dd>{contribution.description}</dd></div>)}</dl>
+            <dl className={styles.contributions} data-stagger="">{experience.contributions.map(contribution => <div className={styles.contribution} key={contribution.title}><dt>{contribution.title}</dt><dd>{contribution.description}</dd></div>)}</dl>
             {!!experience.technologies?.length && <ul className={styles.technologies} aria-label={`${experience.organization} technologies`}>{experience.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul>}
           </div>
         </Reveal>

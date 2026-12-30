@@ -21,7 +21,7 @@ export function AboutSection({ profile, skillGroups, standalone = false }: { pro
       </Reveal>
       <Reveal className={styles.skillsPanel}>
         <h3 className={styles.skillsTitle}>Technical skills</h3>
-        <div className={styles.skillsGrid}>
+        <div className={styles.skillsGrid} data-stagger="">
           {skillGroups.map(group => (
             <div className={styles.skillGroup} key={group.title}>
               <h4>{group.title}</h4>

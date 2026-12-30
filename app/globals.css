@@ -747,29 +747,61 @@ html[data-theme-transition="active"] :is(.siteHeader, .mobileMenu, .themeOptions
 }
 
 @keyframes settleIn {
-  from { opacity: .65; translate: 0 8px; }
+  from { opacity: 0; translate: 0 22px; }
   to { opacity: 1; translate: 0 0; }
 }
 
+@keyframes staggerIn {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Elements staged below the fold stay hidden only after client JS mounts (SSR/no-JS always visible). */
+[data-reveal-pending] {
+  opacity: 0;
+  translate: 0 22px;
+  will-change: opacity, translate;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-intro], [data-entered] {
-    animation: settleIn var(--motion-page, 420ms) var(--motion-ease-out, ease-out) backwards;
+  [data-intro] {
+    animation: settleIn var(--motion-hero, 680ms) var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
   }
-  [data-intro="1"] { animation-delay: 45ms; }
-  [data-intro="2"] { animation-delay: 90ms; }
-  [data-intro="3"] { animation-delay: 135ms; }
+  [data-intro="1"] { animation-delay: 50ms; }
+  [data-intro="2"] { animation-delay: 105ms; }
+  [data-intro="3"] { animation-delay: 160ms; }
+
+  [data-entered] {
+    animation: settleIn 680ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) var(--reveal-delay, 0ms) both;
+  }
+  [data-entered] [data-stagger] > * {
+    animation: staggerIn 580ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+  [data-entered] [data-stagger] > *:nth-child(1) { animation-delay: calc(var(--reveal-delay, 0ms) + 80ms); }
+  [data-entered] [data-stagger] > *:nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 145ms); }
+  [data-entered] [data-stagger] > *:nth-child(3) { animation-delay: calc(var(--reveal-delay, 0ms) + 210ms); }
+  [data-entered] [data-stagger] > *:nth-child(4) { animation-delay: calc(var(--reveal-delay, 0ms) + 275ms); }
+  [data-entered] [data-stagger] > *:nth-child(5) { animation-delay: calc(var(--reveal-delay, 0ms) + 340ms); }
+  [data-entered] [data-stagger] > *:nth-child(6) { animation-delay: calc(var(--reveal-delay, 0ms) + 405ms); }
 }
 
 /* Keep navigation and interactive transitions instant for reduced motion. */
 html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
 
-/* A small contrast change only, with no travel, stagger or smooth scrolling. */
+/* Calm, zero-travel opacity fade so reduced-motion visitors still get a smooth, polished reveal. */
 @keyframes softenIn {
-  from { opacity: .82; }
+  from { opacity: .16; }
   to { opacity: 1; }
 }
+html[data-motion="reduced"] [data-reveal-pending] {
+  opacity: .16;
+  translate: none !important;
+}
 html[data-motion="reduced"] :is([data-intro], [data-entered]) {
-  animation: softenIn 180ms ease-out !important;
+  animation: softenIn 480ms ease-out 0ms both !important;
+}
+html[data-motion="reduced"] [data-entered] [data-stagger] > * {
+  animation: softenIn 420ms ease-out 0ms both !important;
 }
 html[data-motion="reduced"] .heroPanel, html[data-motion="reduced"] .projectPreviewImage, html[data-motion="reduced"] .interactivePreviewSurface, html[data-motion="reduced"] .heroLine > span, html[data-motion="reduced"] .buttonContent, html[data-motion="reduced"] .button > span, html[data-motion="reduced"] .button > svg, html[data-motion="reduced"] .textLink > svg, html[data-motion="reduced"] .projectExternal > svg, html[data-motion="reduced"] .nextProject strong > svg, html[data-motion="reduced"] .skills a > svg, html[data-motion="reduced"] .contactLinks a > svg, html[data-motion="reduced"] .footer a > svg, html[data-motion="reduced"] .email > svg, html[data-motion="reduced"] .projectIndex a > svg, html[data-motion="reduced"] .previewCue, html[data-motion="reduced"] .previewCue > span { transform: none !important; translate: none !important; }
 html[data-motion="reduced"] .previewCue { opacity: 1; }

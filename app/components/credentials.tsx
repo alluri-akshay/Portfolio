@@ -18,7 +18,7 @@ export function CredentialsSection({ credentials }: { credentials: Credential[] 
     <div className={styles.educationLayout}>
       <Reveal>
         <div className={styles.heading}><h2 id="education-title">Education</h2></div>
-        <ol className={styles.timeline}>
+        <ol className={styles.timeline} data-stagger="">
           {education.map((credential, index) => <li className={`${styles.educationRow} ${index === 0 ? styles.degree : ""}`} key={`${credential.title}-${credential.institution}`}>
             <p className={styles.educationPeriod}>{credential.period}</p>
             <article className={styles.educationDescription}>
@@ -33,7 +33,7 @@ export function CredentialsSection({ credentials }: { credentials: Credential[] 
       </Reveal>
       {!!certifications.length && <Reveal className={styles.certifications}>
         <div className={styles.heading}><h2>Certifications</h2></div>
-        <div className={styles.certificateList}>{certifications.map(credential => <article className={styles.certificate} key={`${credential.title}-${credential.institution}`}>
+        <div className={styles.certificateList} data-stagger="">{certifications.map(credential => <article className={styles.certificate} key={`${credential.title}-${credential.institution}`}>
           <span className={styles.certificateLogo}>
             {issuerLogos[credential.institution]
               ? <Image src={`/certifications/${issuerLogos[credential.institution]}.svg`} alt="" width={36} height={28} unoptimized />

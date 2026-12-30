@@ -15,22 +15,60 @@ export function MotionPreferences({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    // Wait for the browser's first layout after navigation and scroll restoration.
-    const offscreen = new WeakSet<Element>();
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          offscreen.add(entry.target);
-          continue;
-        }
-        observer.unobserve(entry.target);
-        if (offscreen.has(entry.target)) entry.target.setAttribute("data-entered", "");
+    const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-entered])")];
+    if (!targets.length) return;
+
+    // Only stage elements that start strictly below the current viewport so
+    // initial paint, anchor jumps, and section routes never flicker or hide content.
+    const vh = window.innerHeight;
+    for (const element of targets) {
+      if (element.getBoundingClientRect().top > vh * 0.96) {
+        element.setAttribute("data-reveal-pending", "");
       }
-    });
-    for (const element of document.querySelectorAll("[data-reveal]:not([data-entered])")) {
-      observer.observe(element);
     }
-    return () => observer.disconnect();
+
+    const observer = new IntersectionObserver(
+      entries => {
+        let step = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          observer.unobserve(el);
+          if (el.hasAttribute("data-reveal-pending")) {
+            el.style.setProperty("--reveal-delay", `${Math.min(step, 3) * 70}ms`);
+            el.removeAttribute("data-reveal-pending");
+            el.setAttribute("data-entered", "");
+            step += 1;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
+    );
+
+    for (const element of targets) {
+      if (element.hasAttribute("data-reveal-pending")) observer.observe(element);
+    }
+
+    // Safety net: if a user scrolls rapidly past something or jumps via hash,
+    // ensure no element above the viewport bottom ever stays hidden.
+    const revealPassed = () => {
+      const limit = window.innerHeight;
+      for (const element of targets) {
+        if (element.hasAttribute("data-reveal-pending") && element.getBoundingClientRect().bottom <= limit) {
+          element.removeAttribute("data-reveal-pending");
+          element.setAttribute("data-entered", "");
+          observer.unobserve(element);
+        }
+      }
+    };
+    window.addEventListener("scroll", revealPassed, { passive: true });
+    window.addEventListener("hashchange", revealPassed);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", revealPassed);
+      window.removeEventListener("hashchange", revealPassed);
+    };
   }, [pathname]);
 
   const timings = {
