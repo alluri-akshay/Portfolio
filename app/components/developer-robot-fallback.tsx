@@ -138,7 +138,7 @@ export function VectorRobot() {
     </div>
     <div className={styles.scene}>
     <div className={styles.halo} aria-hidden="true" />
-    <m.div className={styles.character} role="img" aria-label="A silver AA robot with sapphire-blue eyes, articulated hands, and a friendly wave"
+    <m.div className={styles.character} role="img" aria-label="An ivory AA robot with champagne-gold eyes, articulated hands, and a friendly wave"
       style={{ rotateX: active && pointerEnabled ? rotateX : 0, rotateY: active && pointerEnabled ? rotateY : 0 }}>
       <svg viewBox="70 65 480 470" fill="none" aria-hidden="true">
         <defs>

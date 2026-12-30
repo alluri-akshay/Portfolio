@@ -47,7 +47,7 @@ test("hero introduces the developer with a usable scene before hydration", async
   const html = await (await render()).text();
   assert.match(html, /Alluri Akshay/);
   assert.match(html, /Software developer/);
-  assert.match(html, /aria-label="A silver AA robot with sapphire-blue eyes/);
+  assert.match(html, /aria-label="An ivory AA robot with champagne-gold eyes/);
   assert.match(html, /View projects/);
   assert.match(html, /Say hello/);
   assert.doesNotMatch(html, /class="(?:motionToggle|cursorFeedback)"/);
@@ -92,7 +92,7 @@ test("social previews and structured data identify the developer on every page",
     assert.equal(tags["twitter:card"], "summary_large_image");
     assert.match(tags.robots, /^index, follow/);
     assert.ok(tags["google-site-verification"], `Missing Google verification tag on ${path}`);
-    const image = "/alluri-akshay-sapphire.jpg";
+    const image = "/alluri-akshay-espresso.jpg";
     assert.equal(tags["og:image:width"], "1200");
     assert.equal(tags["og:image:height"], "630");
     assert.equal(tags["og:image:type"], "image/jpeg");
@@ -113,7 +113,7 @@ test("social previews and structured data identify the developer on every page",
       "Akshay Alluri",
     ]);
     assert.equal(person.url, origin + "/");
-    assert.equal(person.image, origin + "/alluri-akshay-sapphire.jpg");
+    assert.equal(person.image, origin + "/alluri-akshay-espresso.jpg");
     assert.equal(person.alumniOf?.name, "Pragati Engineering College");
     assert.equal(person.hasCredential?.length, 4);
     assert.ok(person.knowsAbout.includes("React.js") && person.knowsAbout.includes("Browser automation"));
@@ -143,7 +143,7 @@ test("social previews and structured data identify the developer on every page",
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
-  const cover = await readFile(new URL("../public/alluri-akshay-sapphire.jpg", import.meta.url));
+  const cover = await readFile(new URL("../public/alluri-akshay-espresso.jpg", import.meta.url));
   assert.deepEqual([...cover.subarray(0, 3)], [255, 216, 255]);
 });
 

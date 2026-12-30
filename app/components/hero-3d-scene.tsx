@@ -45,7 +45,7 @@ function ProjectSurfaces({ surfaces, theme, active, progress }: Pick<Props, "sur
       });
       return { image, board };
     }),
-    border: new MeshStandardMaterial({ color: "#f6f5f0", roughness: 0.65, metalness: 0.05 }),
+    border: new MeshStandardMaterial({ color: "#fcf9f4", roughness: 0.65, metalness: 0.05 }),
     images: textures.map(texture => new MeshBasicMaterial({ map: texture, toneMapped: false })),
   }), [textures, surfaces]);
   useEffect(() => {
@@ -60,7 +60,7 @@ function ProjectSurfaces({ surfaces, theme, active, progress }: Pick<Props, "sur
   }, [textures, resources, surfaces]);
   useEffect(() => {
     resources.border.setValues({
-      color: theme === "dark" ? "#292e2d" : "#ffffff",
+      color: theme === "dark" ? "#2a2421" : "#fcf9f4",
       roughness: theme === "dark" ? 0.8 : 0.65,
     });
     invalidate();

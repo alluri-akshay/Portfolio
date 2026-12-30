@@ -7,11 +7,11 @@ export const portfolioDescription = "Explore Alluri Akshay's software developer 
 export const siteLastModified = "2026-12-25T13:35:00+05:30";
 
 const shareImage = {
-  url: siteUrl("/alluri-akshay-sapphire.jpg"),
+  url: siteUrl("/alluri-akshay-espresso.jpg"),
   type: "image/jpeg",
   width: 1200,
   height: 630,
-  alt: "Alluri Akshay, Software Developer, in a Midnight Sapphire design with the AA monogram",
+  alt: "Alluri Akshay, Software Developer, in a Velvet Espresso and Burnished Gold design with the AA monogram",
 };
 
 export function pageMetadata(title: string, description: string, path = "/", project?: Project): Metadata {

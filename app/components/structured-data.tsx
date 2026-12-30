@@ -20,7 +20,7 @@ const person = {
     "Akshay Alluri",
   ],
   url: siteUrl(),
-  image: siteUrl("/alluri-akshay-sapphire.jpg"),
+  image: siteUrl("/alluri-akshay-espresso.jpg"),
   jobTitle: profile.role,
   description: profile.introduction,
   address: {

@@ -40,14 +40,15 @@
   width: 30px;
   height: 30px;
   flex: none;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--feature-accent) 65%, var(--feature-border));
   border-radius: 9px;
-  background: var(--surface-subtle);
-  color: var(--text-primary);
+  background: var(--feature-background);
+  color: var(--feature-text);
   font-size: 12px;
   line-height: 1;
   font-weight: 750;
   letter-spacing: -.07em;
+  box-shadow: 0 2px 8px rgb(var(--shadow-rgb) / .14);
 }
 .name { font-size: 14px; line-height: 1.2; font-weight: 650; letter-spacing: -.025em; white-space: nowrap; }
 .header :global(.desktopNavigation) { gap: 10px; }

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/alluri-akshay-sapphire.jpg" alt="Alluri Akshay — Software Developer Portfolio in Midnight Sapphire" width="840" />
+<img src="public/alluri-akshay-espresso.jpg" alt="Alluri Akshay — Software Developer Portfolio in Velvet Espresso and Burnished Gold" width="840" />
 
 <h1>Alluri Akshay — Portfolio</h1>
 
@@ -167,7 +167,7 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser (or the URL 
 │   ├── certifications/         # Certification issuer logos
 │   ├── projects/               # Project preview images
 │   ├── skills/                 # Technology icons
-│   ├── alluri-akshay-sapphire.jpg
+│   ├── alluri-akshay-espresso.jpg
 │   └── Alluri_Sri_Akshay_Satya_Srinivas_Resume.pdf
 ├── scripts/
 │   └── export-static.mjs       # Static site export helper
@@ -200,7 +200,7 @@ All environment variables are optional:
 
 ### Search Indexing & Social Previews
 
-- Open Graph and X Card previews use the `1200 × 630` cover at [`public/alluri-akshay-sapphire.jpg`](public/alluri-akshay-sapphire.jpg).
+- Open Graph and X Card previews use the `1200 × 630` cover at [`public/alluri-akshay-espresso.jpg`](public/alluri-akshay-espresso.jpg).
 - To verify ownership in **Google Search Console**, add `https://alluriakshay.me/` as a URL-prefix property, set `GOOGLE_SITE_VERIFICATION` in your production environment if using HTML-tag verification, redeploy, and submit `/sitemap.xml`.
 
 ## Contact

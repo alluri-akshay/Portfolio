@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
-/* Midnight Sapphire: semantic colors for both theme modes. */
+/* Palette 3e — Luxury Minimal Enhanced — Velvet Espresso, Burnished Gold & Vintage Rose */
 :root {
   color-scheme: light;
-  --background: #f5f7fb;
-  --surface: #ffffff;
+  --background: #f2ede4;
+  --surface: #fcf9f4;
   --surface-raised: var(--surface);
-  --surface-subtle: #ebeff7;
-  --text-primary: #202a3d;
-  --text-secondary: #546178;
-  --border: #d9e0eb;
-  --border-interactive: #7889a2;
-  --accent: #4056a7;
-  --accent-hover: #324588;
-  --accent-secondary: #28677e;
+  --surface-subtle: #e5ddd0;
+  --text-primary: #181412;
+  --text-secondary: #584e46;
+  --border: #d8cebf;
+  --border-interactive: #8f8072;
+  --accent: #8a5628;
+  --accent-hover: #6f431d;
+  --accent-secondary: #8d4b59;
   --on-accent: #ffffff;
   --focus-ring: var(--accent);
 
-  --feature-background: #101725;
-  --feature-text: #f1f4fa;
-  --feature-muted: #b9c5da;
-  --feature-accent: #9aa7f3;
-  --feature-border: #37445b;
-  --feature-raised: #192234;
+  --feature-background: #12100f;
+  --feature-text: #f5f0e8;
+  --feature-muted: #b8aca0;
+  --feature-accent: #d8b07e;
+  --feature-border: #38302b;
+  --feature-raised: #1c1816;
 
   --header-background: color-mix(in srgb, var(--background) 95%, transparent);
   --shadow-soft: 0 12px 36px rgb(var(--shadow-rgb) / .04);
@@ -31,43 +31,43 @@
   --teal-surface: color-mix(in srgb, var(--accent-secondary) 8%, var(--surface));
   --teal-accent: var(--accent-secondary);
   --on-teal: var(--on-accent);
-  --orange-surface: var(--surface-subtle);
-  --orange-accent: var(--accent);
+  --orange-surface: color-mix(in srgb, #d8b07e 16%, var(--surface));
+  --orange-accent: #8a5628;
   --workflow-surface: var(--surface);
   --workflow-text: var(--text-primary);
   --workflow-muted: var(--text-secondary);
   --workflow-border: var(--border);
   --workflow-line: var(--surface-subtle);
-  --panel-edge-one: #d9e0eb;
-  --panel-edge-two: #bac8db;
-  --panel-edge-three: #9caec6;
-  --panel-highlight: #ffffffd9;
-  --panel-sheen: #ffffff24;
-  --shadow-rgb: 32 42 61;
-  --error-text: #b42318;
+  --panel-edge-one: #d8cebf;
+  --panel-edge-two: #c2b5a2;
+  --panel-edge-three: #a99984;
+  --panel-highlight: #fffcf7e0;
+  --panel-sheen: #d8b07e18;
+  --shadow-rgb: 24 20 18;
+  --error-text: #a9241a;
 
-  /* The AA robot keeps the same luminous Sapphire finish in both modes. */
-  --robot-porcelain: #f5f7fc;
-  --robot-porcelain-shade: #e1e8f4;
-  --robot-silver: #b9c8df;
-  --robot-steel: #8a9fbd;
-  --robot-steel-shadow: #61799e;
-  --robot-joint-light: #aabde0;
-  --robot-joint-mid: #7289b3;
-  --robot-joint-deep: #293b5a;
-  --robot-seam: #536a90;
-  --robot-chest-light: #40577e;
-  --robot-chest-deep: #202e49;
-  --robot-glass-light: #303d5b;
-  --robot-glass-mid: #182238;
-  --robot-glass-dark: #0a1120;
-  --robot-cast-shadow: #060c17;
-  --robot-form-shadow: #263956;
-  --robot-reflection: #dce8f9;
-  --robot-eye-highlight: #d9efff;
-  --robot-eye: #9aa7f3;
-  --robot-light: #7bc8e5;
-  --robot-label: #f1f4fa;
+  /* Satin ivory & champagne-titanium AA robot with luminous gold eye and vintage rose indicator. */
+  --robot-porcelain: #f7f3ec;
+  --robot-porcelain-shade: #e3dacd;
+  --robot-silver: #cfc3b4;
+  --robot-steel: #a09284;
+  --robot-steel-shadow: #736558;
+  --robot-joint-light: #c7b8a6;
+  --robot-joint-mid: #8f7f6f;
+  --robot-joint-deep: #302824;
+  --robot-seam: #62554b;
+  --robot-chest-light: #4c413b;
+  --robot-chest-deep: #211b18;
+  --robot-glass-light: #362e29;
+  --robot-glass-mid: #1a1614;
+  --robot-glass-dark: #0c0a09;
+  --robot-cast-shadow: #070605;
+  --robot-form-shadow: #2b231e;
+  --robot-reflection: #f2e7d8;
+  --robot-eye-highlight: #fff3dc;
+  --robot-eye: #d8b07e;
+  --robot-light: #d1919b;
+  --robot-label: #f5f0e8;
 
   --radius-small: 12px;
   --radius-medium: 20px;
@@ -93,52 +93,52 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #101725;
-  --surface: #192234;
-  --surface-raised: #2c3950;
-  --surface-subtle: #242e43;
-  --text-primary: #f1f4fa;
-  --text-secondary: #b9c5da;
-  --border: #37445b;
-  --border-interactive: #8396b4;
-  --accent: #9aa7f3;
-  --accent-hover: #b4bffe;
-  --accent-secondary: #7bc8e5;
-  --on-accent: #101725;
-  --shadow-soft: 0 12px 36px rgb(var(--shadow-rgb) / .19);
-  --panel-edge-one: #445675;
-  --panel-edge-two: #32415b;
-  --panel-edge-three: #222d42;
-  --panel-highlight: #8396b455;
-  --panel-sheen: #9aa7f314;
+  --background: #12100f;
+  --surface: #1c1816;
+  --surface-raised: #2a2421;
+  --surface-subtle: #241f1c;
+  --text-primary: #f5f0e8;
+  --text-secondary: #b8aca0;
+  --border: #38302b;
+  --border-interactive: #8e7f72;
+  --accent: #d8b07e;
+  --accent-hover: #e6c69b;
+  --accent-secondary: #d1919b;
+  --on-accent: #12100f;
+  --shadow-soft: 0 12px 36px rgb(var(--shadow-rgb) / .22);
+  --panel-edge-one: #453b35;
+  --panel-edge-two: #322a25;
+  --panel-edge-three: #211c19;
+  --panel-highlight: #d8b07e3d;
+  --panel-sheen: #d8b07e1c;
   --shadow-rgb: 0 0 0;
-  --error-text: #ffaca8;
+  --error-text: #f2a7af;
 }
 
 /* Match the device before JavaScript, and when scripting is disabled. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --background: #101725;
-    --surface: #192234;
-    --surface-raised: #2c3950;
-    --surface-subtle: #242e43;
-    --text-primary: #f1f4fa;
-    --text-secondary: #b9c5da;
-    --border: #37445b;
-    --border-interactive: #8396b4;
-    --accent: #9aa7f3;
-    --accent-hover: #b4bffe;
-    --accent-secondary: #7bc8e5;
-    --on-accent: #101725;
-    --shadow-soft: 0 12px 36px rgb(var(--shadow-rgb) / .19);
-    --panel-edge-one: #445675;
-    --panel-edge-two: #32415b;
-    --panel-edge-three: #222d42;
-    --panel-highlight: #8396b455;
-    --panel-sheen: #9aa7f314;
+    --background: #12100f;
+    --surface: #1c1816;
+    --surface-raised: #2a2421;
+    --surface-subtle: #241f1c;
+    --text-primary: #f5f0e8;
+    --text-secondary: #b8aca0;
+    --border: #38302b;
+    --border-interactive: #8e7f72;
+    --accent: #d8b07e;
+    --accent-hover: #e6c69b;
+    --accent-secondary: #d1919b;
+    --on-accent: #12100f;
+    --shadow-soft: 0 12px 36px rgb(var(--shadow-rgb) / .22);
+    --panel-edge-one: #453b35;
+    --panel-edge-two: #322a25;
+    --panel-edge-three: #211c19;
+    --panel-highlight: #d8b07e3d;
+    --panel-sheen: #d8b07e1c;
     --shadow-rgb: 0 0 0;
-    --error-text: #ffaca8;
+    --error-text: #f2a7af;
   }
 }
 

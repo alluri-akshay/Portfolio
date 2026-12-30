@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const ivory = "#d3dfd7", dark = "#203b2e", mint = "#9ee4c2";
+const ivory = "#e9e1d5", dark = "#26201c", mint = "#d8b07e";
 const smooth = (a: number) => { const t = THREE.MathUtils.clamp(a, 0, 1); return t * t * (3 - 2 * t); };
 
 function roundedShape(w: number, h: number, r: number) {
@@ -22,9 +22,9 @@ function buildRobot() {
   const root = new THREE.Group();
   const shell = new THREE.MeshPhysicalMaterial({ color: ivory, metalness: .12, roughness: .36, clearcoat: .22, clearcoatRoughness: .3 });
   const joint = new THREE.MeshStandardMaterial({ color: dark, roughness: .4, metalness: .55 });
-  const olive = new THREE.MeshStandardMaterial({ color: "#527964", roughness: .48, metalness: .12, envMapIntensity: .5 });
-  const seam = new THREE.MeshStandardMaterial({ color: "#769785", roughness: .56, metalness: .2 });
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#08130f", metalness: .18, roughness: .26, clearcoat: .7, clearcoatRoughness: .25, envMapIntensity: .22 });
+  const olive = new THREE.MeshStandardMaterial({ color: "#7a6b5e", roughness: .48, metalness: .16, envMapIntensity: .5 });
+  const seam = new THREE.MeshStandardMaterial({ color: "#9c8c7c", roughness: .56, metalness: .2 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: "#0e0b0a", metalness: .18, roughness: .26, clearcoat: .7, clearcoatRoughness: .25, envMapIntensity: .22 });
   const light = new THREE.MeshBasicMaterial({ color: mint, toneMapped: false });
   const mesh = (parent: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, p: [number, number, number] = [0, 0, 0]) => {
     const m = new THREE.Mesh(geo, mat); m.position.set(...p); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
@@ -68,7 +68,7 @@ function buildRobot() {
   plate(root, chest, .025, .018, joint, [0, -.35, .8]).scale.set(.94, .94, 1);
   const labelCanvas = document.createElement("canvas"); labelCanvas.width = 256; labelCanvas.height = 128;
   const label = labelCanvas.getContext("2d")!;
-  label.fillStyle = "#eaf4ed"; label.font = "500 68px Arial"; label.textAlign = "center"; label.textBaseline = "middle"; label.fillText("AA", 128, 67);
+  label.fillStyle = "#f5f0e8"; label.font = "500 68px Arial"; label.textAlign = "center"; label.textBaseline = "middle"; label.fillText("AA", 128, 67);
   const labelTexture = new THREE.CanvasTexture(labelCanvas); labelTexture.colorSpace = THREE.SRGBColorSpace;
   mesh(root, new THREE.PlaneGeometry(.78, .39), new THREE.MeshBasicMaterial({ map: labelTexture, transparent: true, depthWrite: false }), [0, -.4, .858]);
   plate(root, roundedShape(.32, .065, .03), .01, .012, seam, [0, -1.12, frontZ(0, -1.12)]);
